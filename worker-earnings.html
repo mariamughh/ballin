@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ballin</title>
+  <link rel="icon" href="icon.png">
+  <link id="bootstrapCss" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="worker-earnings" data-role="worker">
+  <div class="app">
+
+    <aside class="side">
+      <a class="brand" href="index.html">ballin<i>.</i></a>
+      <div class="role" data-i="worker"></div>
+      <nav>
+        <a class="" href="worker-dashboard.html"><i class="bi bi-house"></i><span data-i="dashboard"></span></a>
+        <a class="on" href="worker-earnings.html"><i class="bi bi-plus-circle"></i><span data-i="earnings"></span></a>
+        <a class="" href="worker-boxes.html"><i class="bi bi-grid"></i><span data-i="boxes"></span></a>
+        <a class="" href="worker-bills.html"><i class="bi bi-receipt"></i><span data-i="bills"></span></a>
+        <a class="" href="worker-helpers.html"><i class="bi bi-people"></i><span data-i="helpers"></span></a>
+        <a class="" href="worker-requests.html"><i class="bi bi-arrow-left-right"></i><span data-i="requests"></span></a>
+      </nav>
+      <div class="foot">
+        <a href="index.html" data-i="logout"></a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="top">
+        <div>
+          <h1 data-i="earnings_t"></h1>
+          <p data-i="earnings_s"></p>
+        </div>
+        <div class="tools">
+          <button class="tb" id="langButton"></button>
+          <button class="tb" id="themeButton"></button>
+          <img class="avatar" src="avatar.webp" alt="">
+        </div>
+      </header>
+
+      <div class="row g-3">
+        <div class="col-lg-4">
+          <div class="card2">
+            <h2 data-i="add"></h2>
+            <p class="hint" data-i="add_d"></p>
+            <form id="earningForm" novalidate>
+              <label class="lbl" for="amount" data-i="amount"></label>
+      <input id="amount" class="field mb-2" type="number" min="1" step="0.01" required>
+              <label class="lbl" for="date" data-i="date"></label>
+      <input id="date" class="field mb-2" type="date" required>
+              <label class="lbl" for="note" data-i="note"></label>
+      <input id="note" class="field " type="text" >
+              <div class="split" id="splitPreview"></div>
+              <button class="btn-m w-100" data-i="save"></button>
+            </form>
+          </div>
+        </div>
+        <div class="col-lg-8">
+          <div class="card2">
+            <h2 data-i="hist_e"></h2>
+            <p class="hint" data-i="hist_e_d"></p>
+            <div class="tw">
+        <table>
+          <thead><tr><th data-i="date"></th><th data-i="note"></th><th data-i="amount"></th></tr></thead>
+          <tbody id="earningRows"></tbody>
+        </table>
+      </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast-msg" role="status"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

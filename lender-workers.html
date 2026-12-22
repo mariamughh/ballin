@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ballin</title>
+  <link rel="icon" href="icon.png">
+  <link id="bootstrapCss" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="lender-workers" data-role="lender">
+  <div class="app">
+
+    <aside class="side">
+      <a class="brand" href="index.html">ballin<i>.</i></a>
+      <div class="role" data-i="lender"></div>
+      <nav>
+        <a class="on" href="lender-workers.html"><i class="bi bi-list-ul"></i><span data-i="workers"></span></a>
+      </nav>
+      <div class="foot">
+        <a href="index.html" data-i="logout"></a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="top">
+        <div>
+          <h1 data-i="workers_t"></h1>
+          <p data-i="workers_s"></p>
+        </div>
+        <div class="tools">
+          <button class="tb" id="langButton"></button>
+          <button class="tb" id="themeButton"></button>
+          <div class="avatar">L</div>
+        </div>
+      </header>
+
+      <div class="card2">
+        <h2 data-i="all_w"></h2>
+        <p class="hint" data-i="stab_d"></p>
+        <div class="tw">
+        <table>
+          <thead><tr><th data-i="name"></th><th data-i="job"></th><th data-i="last"></th><th data-i="stab"></th><th data-i="pend"></th><th></th></tr></thead>
+          <tbody id="workerRows"></tbody>
+        </table>
+      </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast-msg" role="status"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
