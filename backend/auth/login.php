@@ -47,12 +47,13 @@ try {
     $_SESSION['user_id'] = $user['id'];
     $_SESSION['name'] = $user['name'];
     $_SESSION['role'] = $user['role'];
+    $_SESSION['email'] = $user['email'];
 
     // Redirect according to role
     switch ($user['role']) {
 
         case 'worker':
-            header("Location: ../worker-dashboard.html");
+            header("Location: ../../worker-dashboard.html");
             break;
 
         case 'lender':

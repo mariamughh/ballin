@@ -995,8 +995,14 @@ function writeStore() {
   } catch (error) {}
 }
 
+let sessionUser = null;
+let csrfToken = "";
 function currentEmail() {
-  return localStorage.getItem("ballin_user") || "ahmed@ballin.app";
+  return (
+    sessionUser?.email ||
+    localStorage.getItem("ballin_user") ||
+    "ahmed@ballin.app"
+  );
 }
 
 function currentName() {
@@ -1457,6 +1463,62 @@ function tr(value) {
 
 function setupDashboard() {
   $("runSalary").onclick = runWeeklySalary;
+
+  loadDashboardData();
+}
+
+async function loadDashboardData() {
+  try {
+    const response = await fetch("backend/worker/dashboard_data.php", {
+      credentials: "same-origin",
+    });
+
+    const result = await response.json();
+
+    if (!result.success) {
+      throw new Error(result.message || "Failed to load dashboard data.");
+    }
+
+    const backend = result.data;
+
+    data.totalIncome = Number(backend.total_income);
+    console.log("Backend total:", backend.total_income);
+    console.log("Dashboard total:", data.totalIncome);
+    data.weeklyEarnings = backend.weekly_earnings.map((week) =>
+      Number(week.total),
+    );
+    data.insurancePaid = Number(backend.total_insurance_paid);
+    data.salary = Number(backend.weekly_salary);
+
+    data.balances = backend.box_balances;
+
+data.percentages = backend.box_percentages;
+
+data.transactions = backend.box_history.map((move) => ({
+  date: move.created_at,
+  box: move.box_name,
+  amount: Number(move.amount),
+  direction: move.direction,
+  source: move.source_type
+}));
+
+    data.earnings = backend.latest_earnings.map((earning) => ({
+      date: earning.earned_on,
+      amount: Number(earning.amount),
+      note: earning.note,
+    }));
+
+    data.bills = backend.upcoming_bills.map((bill) => ({
+      name: bill.name,
+      amount: Number(bill.amount),
+      due: bill.due_date,
+      paid: bill.status === "paid",
+    }));
+
+    showDashboard();
+  } catch (error) {
+    console.error("Dashboard loading error:", error);
+  }
 }
 
 function showDashboard() {
@@ -1605,6 +1667,7 @@ function runWeeklySalary() {
   showDashboard();
 }
 
+
 function setupEarnings() {
   $("date").value = today();
   $("date").max = today();
@@ -1613,54 +1676,78 @@ function setupEarnings() {
     fill("splitPreview", splitPreviewHtml(Number($("amount").value)));
   };
 
-  $("earningForm").onsubmit = (event) => {
+  $("earningForm").onsubmit = async (event) => {
     event.preventDefault();
+
     if (!checkForm(event.target)) return;
+
     const amount = Number($("amount").value);
     if (!(amount > 0)) return;
 
-    const parts = splitEarning(amount);
-    BOXES.forEach((box) => creditBox(box, parts[box], "earning"));
-    const repay =
-      Math.round(Math.min(data.debt || 0, parts.spending * 0.2) * 100) / 100;
-    if (repay > 0) {
-      debitBox("spending", repay, "repay");
-      data.debt = Math.round((data.debt - repay) * 100) / 100;
-      let left = repay;
-      data.requests
-        .filter(
-          (item) =>
-            item.email === currentEmail() &&
-            item.status === "approved" &&
-            item.owed > 0,
-        )
-        .forEach((item) => {
-          const part = Math.min(left, item.owed);
-          item.owed -= part;
-          left -= part;
-          store.funds[item.lender] += part;
-        });
-    }
-    data.totalIncome += amount;
-    data.insurancePaid += parts.insurance;
-    const index = 7 - weeksAgo($("date").value);
-    if (index >= 0 && index <= 7) data.weeklyEarnings[index] += amount;
-    data.earnings.unshift({
-      date: $("date").value,
-      amount,
-      note: $("note").value,
-    });
-    data.earnings.sort((a, b) => b.date.localeCompare(a.date));
-    updateAutoSalary();
-    saveData();
+    try {
+      const formData = new URLSearchParams({
+        amount: String(amount),
+        earned_on: $("date").value,
+        note: $("note").value.trim(),
+        csrf_token: csrfToken
+      });
 
-    $("earningForm").reset();
-    $("date").value = today();
-    fill("splitPreview", "");
-    showEarnings();
-    showToast(t("saved"));
+      const response = await fetch("backend/worker/add_earning.php", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: formData
+      });
+
+      const message = await response.text();
+
+      if (!response.ok) {
+        throw new Error(message || "Could not save earning.");
+      }
+
+      const dashboardResponse = await fetch(
+        "backend/worker/dashboard_data.php",
+        { credentials: "same-origin" }
+      );
+
+      const result = await dashboardResponse.json();
+
+      if (!result.success) {
+        throw new Error("Earning saved, but dashboard refresh failed.");
+      }
+
+      const backend = result.data;
+
+      data.totalIncome = Number(backend.total_income);
+      data.weeklyEarnings = backend.weekly_earnings.map(
+        week => Number(week.total)
+      );
+      data.insurancePaid = Number(backend.total_insurance_paid);
+      data.salary = Number(backend.weekly_salary);
+      data.balances = backend.box_balances;
+
+      data.earnings = backend.latest_earnings.map(earning => ({
+        date: earning.earned_on,
+        amount: Number(earning.amount),
+        note: earning.note
+      }));
+
+      $("earningForm").reset();
+      $("date").value = today();
+      fill("splitPreview", "");
+
+      showEarnings();
+      showToast(t("saved"));
+
+    } catch (error) {
+      console.error("Earning submission error:", error);
+      showToast(error.message || t("oops"), true);
+    }
   };
 }
+
 
 function showEarnings() {
   if (data.earnings.length === 0) {
@@ -1685,6 +1772,7 @@ function showEarnings() {
   );
 }
 
+
 function setupBoxes() {
   BOXES.forEach((box) => {
     $("pct-" + box).oninput = () => {
@@ -1693,11 +1781,15 @@ function setupBoxes() {
     };
   });
 
-  $("settingsForm").onsubmit = (event) => {
+  $("settingsForm").onsubmit = async (event) => {
     event.preventDefault();
     clearFieldErrors(event.target);
+
     const total = updatePercentTotal();
-    const anyNegative = BOXES.some((box) => Number($("pct-" + box).value) < 0);
+    const anyNegative = BOXES.some(
+      (box) => Number($("pct-" + box).value) < 0
+    );
+
     if (total !== 100 || anyNegative) {
       const message = document.createElement("span");
       message.className = "err";
@@ -1706,15 +1798,75 @@ function setupBoxes() {
       $("pctTotal").parentElement.after(message);
       return;
     }
-    BOXES.forEach(
-      (box) => (data.percentages[box] = Number($("pct-" + box).value)),
-    );
-    updateAutoSalary();
-    saveData();
-    showBoxes();
-    showToast(t("set_ok"));
+
+    try {
+      const formData = new URLSearchParams({
+        spending_pct: $("pct-spending").value,
+        insurance_pct: $("pct-insurance").value,
+        bills_pct: $("pct-bills").value,
+        savings_pct: $("pct-savings").value,
+        wages_pct: $("pct-wages").value,
+        csrf_token: csrfToken
+      });
+
+      const response = await fetch("backend/worker/save_settings.php", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: formData
+      });
+
+      const message = await response.text();
+
+      if (!response.ok) {
+        throw new Error(message || "Could not save percentages.");
+      }
+
+      BOXES.forEach((box) => {
+        data.percentages[box] = Number($("pct-" + box).value);
+      });
+
+      updateAutoSalary();
+      saveData();
+      showBoxes();
+      showToast(t("set_ok"));
+
+    } catch (error) {
+      console.error("Box settings error:", error);
+      showToast(error.message || t("oops"), true);
+    }
   };
+    fetch("backend/worker/dashboard_data.php", {
+    credentials: "same-origin"
+  })
+    .then(response => response.json())
+    .then(result => {
+      if (!result.success) {
+        throw new Error(result.message || "Could not load box data.");
+      }
+
+      const backend = result.data;
+
+      data.balances = backend.box_balances;
+      data.percentages = backend.box_percentages;
+
+      data.transactions = backend.box_history.map(move => ({
+        date: move.created_at,
+        box: move.box_name,
+        amount: Number(move.amount),
+        direction: move.direction,
+        source: move.source_type
+      }));
+
+      showBoxes();
+    })
+    .catch(error => {
+      console.error("Box data loading error:", error);
+    });
 }
+
 
 function updatePercentTotal() {
   const total = BOXES.reduce(
@@ -2313,26 +2465,42 @@ function setupProfile() {
   };
 }
 
+
 function setupSaving() {
   document.querySelectorAll(".app form").forEach((form) => {
     const save = form.onsubmit;
     const button = form.querySelector("button.btn-m");
+
     if (!save || !button) return;
-    form.onsubmit = (event) => {
+
+    form.onsubmit = async (event) => {
       event.preventDefault();
+
       if (button.disabled) return;
-      const run = () => save({ preventDefault() {}, target: form });
-      if (!form.checkValidity()) return run();
+
+      const run = () => save({
+        preventDefault() {},
+        target: form
+      });
+
+      if (!form.checkValidity()) {
+        await run();
+        return;
+      }
+
       button.disabled = true;
       button.textContent = t("saving");
-      setTimeout(() => {
+
+      try {
+        await run();
+      } finally {
         button.disabled = false;
         button.textContent = t(button.dataset.i);
-        run();
-      }, 500);
+      }
     };
   });
 }
+
 
 function setupMenu() {
   const nav = document.querySelector(".pnav");
@@ -2476,21 +2644,45 @@ function render() {
   document.title = heading ? "Ballin | " + heading.textContent : "Ballin";
 }
 
-setupToggles();
-document.addEventListener("input", (event) => {
-  const field = event.target;
-  if (!field.classList || !field.classList.contains("bad")) return;
-  field.classList.remove("bad");
-  const next = (field.closest(".iw") || field).nextElementSibling;
-  if (next && next.dataset.auto) next.remove();
-});
-document.querySelectorAll('.side .brand, [data-i="logout"]').forEach((link) => {
-  link.onclick = askLogout;
-});
-//checkAccess();
-//window.addEventListener("pageshow", checkAccess);
-setupSearch();
-setupMenu();
-if (pages[pageName].setup) pages[pageName].setup();
-setupSaving();
-render();
+async function initApp() {
+  try {
+    const response = await fetch("backend/auth/session-bridge.php", {
+      credentials: "same-origin",
+    });
+
+    const data = await response.json();
+
+    if (data.success && data.user) {
+      sessionUser = data.user;
+      csrfToken = data.csrf_token;
+    }
+  } catch (error) {
+    console.error("Session loading failed:", error);
+  }
+
+  setupToggles();
+
+  document.addEventListener("input", (event) => {
+    const field = event.target;
+    if (!field.classList || !field.classList.contains("bad")) return;
+    field.classList.remove("bad");
+    const next = field.closest(".iw") || field.nextElementSibling;
+    if (next && next.dataset.auto) next.remove();
+  });
+
+  document
+    .querySelectorAll(".side .brand, [data-i='logout']")
+    .forEach((link) => {
+      link.onclick = askLogout;
+    });
+
+  setupSearch();
+  setupMenu();
+
+  if (pages[pageName].setup) pages[pageName].setup();
+
+  setupSaving();
+  render();
+}
+
+initApp();

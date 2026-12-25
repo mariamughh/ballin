@@ -702,6 +702,36 @@ function get_dashboard_data($worker_id) {
             $box_balances[$box['box_name']] = (float)$box['balance'];
         }
 
+        // 3.5 Get box percentages from database
+        $stmt = $pdo->prepare("
+            SELECT spending_pct, insurance_pct, bills_pct,
+                   savings_pct, wages_pct
+            FROM box_settings
+            WHERE worker_id = ?
+        ");
+
+        $stmt->execute([$worker_id]);
+        $settings = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$settings) {
+            throw new Exception("Box settings not found.");
+        }
+
+        $box_percentages = [
+            'spending' => (float)$settings['spending_pct'],
+            'insurance' => (float)$settings['insurance_pct'],
+            'bills' => (float)$settings['bills_pct'],
+            'savings' => (float)$settings['savings_pct'],
+            'wages' => (float)$settings['wages_pct']
+        ];
+
+        // 3.6 Get box transaction history
+        $box_history = get_box_history($worker_id);
+
+        if (!$box_history['ok']) {
+            throw new Exception($box_history['error']);
+        }
+
 
         // 4. Get this week's salary
         $stmt = $pdo->prepare("\n            SELECT salary_amount\n            FROM weekly_salaries\n            WHERE worker_id = ?\n              AND week_start = DATE_SUB(\n                  CURDATE(),\n                  INTERVAL WEEKDAY(CURDATE()) DAY\n              )\n            LIMIT 1\n        ");
@@ -771,6 +801,8 @@ function get_dashboard_data($worker_id) {
             'total_income' => $total_income,
             'income_this_week' => $income_this_week,
             'box_balances' => $box_balances,
+            'box_percentages' => $box_percentages,
+            'box_history' => $box_history['transactions'],
             'weekly_salary' => $weekly_salary,
             'total_insurance_paid' => $total_insurance_paid,
             'weekly_earnings' => $weekly_earnings,
