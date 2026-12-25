@@ -12,8 +12,8 @@ try {
     ");
 
     $stmt->execute([
-        'Clean Salary Test Worker',
-        'cleansalary2@example.com',
+        'Clean Salary Test Worker 3',
+        'cleansalary4@example.com',
         password_hash('Test123456', PASSWORD_DEFAULT)
     ]);
 

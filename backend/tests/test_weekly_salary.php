@@ -2,7 +2,7 @@
 
 require_once __DIR__ . '/../worker/money_functions.php';
 
-$worker_id = 5;
+$worker_id = 7;
 $week_start = '2026-12-21';
 
 $result = calculate_weekly_salary($worker_id, $week_start);
