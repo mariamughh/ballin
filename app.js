@@ -1,25 +1,30 @@
 const texts = {
   en: {
     steady_h: "A slow week stops hurting",
-    steady_p: "Your earnings jump around, but your salary does not. Ballin pays you the average of your recent weeks, so rent and food are never at the mercy of one bad week.",
+    steady_p:
+      "Your earnings jump around, but your salary does not. Ballin pays you the average of your recent weeks, so rent and food are never at the mercy of one bad week.",
     who_h: "Made for people like these",
     who_p: "Three workers, three different ways of being paid.",
     ahmed_n: "Ahmed",
     ahmed_j: "Taxi driver",
-    ahmed_s: "Fares change by the day. Now his phone and garage bills are covered before he spends.",
+    ahmed_s:
+      "Fares change by the day. Now his phone and garage bills are covered before he spends.",
     hassan_n: "Hassan",
     hassan_j: "Carpenter",
-    hassan_s: "He is paid in lumps after each finished job. His weekly salary and his helpers are now planned.",
+    hassan_s:
+      "He is paid in lumps after each finished job. His weekly salary and his helpers are now planned.",
     mona_n: "Mona",
     mona_j: "Freelance designer",
-    mona_s: "Clients pay late. She sees every bill coming and shows lenders a steady record.",
+    mona_s:
+      "Clients pay late. She sees every bill coming and shows lenders a steady record.",
     how: "How it works",
     feat: "Features",
     lend: "For lenders",
     login: "Log in",
     signup: "Sign up",
     hero_h: "Irregular income. Steady salary.",
-    hero_p: "Ballin splits everything you earn into five boxes and pays you the same salary every week, so a slow week never stops your bills.",
+    hero_p:
+      "Ballin splits everything you earn into five boxes and pays you the same salary every week, so a slow week never stops your bills.",
     cta1: "Create a free account",
     hero_note: "Free to start. Works on your phone.",
     how_h: "How it works",
@@ -43,7 +48,8 @@ const texts = {
     savings_d: "Your cushion for slow weeks.",
     wages_d: "For paying your helpers.",
     feat_h: "Built for people who are paid unevenly",
-    feat_p: "Taxi drivers, carpenters, freelancers: anyone whose income changes week to week.",
+    feat_p:
+      "Taxi drivers, carpenters, freelancers: anyone whose income changes week to week.",
     f1_h: "Steady weekly salary",
     f1_p: "The same amount every week, even when your earnings go up and down.",
     f2_h: "Insurance that grows with you",
@@ -57,7 +63,8 @@ const texts = {
     f6_h: "Arabic and English",
     f6_p: "Switch language any time. Every number has a plain explanation.",
     lend_h: "For lenders",
-    lend_p: "See how steady a worker's income really is. The stability score turns eight weeks of earnings into one number from 0 to 100.",
+    lend_p:
+      "See how steady a worker's income really is. The stability score turns eight weeks of earnings into one number from 0 to 100.",
     lend_cta: "Create a lender account",
     cta_h: "Start with your next payment",
     cta_p: "Create your account in a minute and add your first earning.",
@@ -156,7 +163,8 @@ const texts = {
     bills_b: "Bills",
     of_each: "of each earning",
     steady: "Your steady weekly salary",
-    steady_d: "The same amount every week, even when your earnings go up and down.",
+    steady_d:
+      "The same amount every week, even when your earnings go up and down.",
     run: "Run this week's salary",
     ran: "Salary already run this week. Nothing changed.",
     ran_up: "Good week: {m} EGP moved to savings.",
@@ -168,7 +176,8 @@ const texts = {
     ins: "Insurance paid",
     ins_d: "A share of each earning, so it grows when you earn more.",
     chart: "Your weeks, smoothed",
-    chart_d: "Pale bars: what you earned. Solid bars: your spending share of it. Line: your steady salary.",
+    chart_d:
+      "Pale bars: what you earned. Solid bars: your spending share of it. Line: your steady salary.",
     share: "Where your money goes",
     share_d: "The share of your boxes today.",
     add: "Add an earning",
@@ -179,7 +188,8 @@ const texts = {
     save: "Save earning",
     goes: "This will go into",
     hist_e: "Earnings history",
-    hist_e_d: "Newest first. Old earnings cannot be changed, so your boxes stay correct.",
+    hist_e_d:
+      "Newest first. Old earnings cannot be changed, so your boxes stay correct.",
     latest: "Latest earnings",
     all: "See all",
     set_t: "Box percentages",
@@ -239,7 +249,8 @@ const texts = {
     req_ok: "Request sent.",
     noreq: "No requests yet.",
     stab: "Stability score",
-    stab_d: "How steady the last 8 weeks of income were. 100 means the same every week.",
+    stab_d:
+      "How steady the last 8 weeks of income were. 100 means the same every week.",
     last: "Last earning",
     job: "Job",
     name: "Name",
@@ -267,32 +278,42 @@ const texts = {
     pt3: "Proof of income that lenders trust",
 
     about_h: "About Ballin",
-    about_lead: "Ballin helps people who are paid unevenly live on a steady income.",
+    about_lead:
+      "Ballin helps people who are paid unevenly live on a steady income.",
     about_a_h: "What Ballin does",
-    about_a_p: "Every payment you receive is split into five boxes: spending, insurance, bills, savings and wages. Each week you get the same salary, calculated from your recent weeks. Good weeks fill your savings and slow weeks draw from them.",
+    about_a_p:
+      "Every payment you receive is split into five boxes: spending, insurance, bills, savings and wages. Each week you get the same salary, calculated from your recent weeks. Good weeks fill your savings and slow weeks draw from them.",
     about_b_h: "Who it is for",
-    about_b_p: "Taxi drivers, carpenters, freelancers and anyone whose income changes from week to week. Lenders can also use Ballin to see how steady a worker's income really is.",
+    about_b_p:
+      "Taxi drivers, carpenters, freelancers and anyone whose income changes from week to week. Lenders can also use Ballin to see how steady a worker's income really is.",
     about_c_h: "A note on money",
-    about_c_p: "This version is a project prototype. All amounts are simulated, and no real money moves in a bank.",
+    about_c_p:
+      "This version is a project prototype. All amounts are simulated, and no real money moves in a bank.",
     contact_h: "Contact us",
-    contact_p: "Questions or ideas? This is a prototype, so the form does not send messages yet.",
+    contact_p:
+      "Questions or ideas? This is a prototype, so the form does not send messages yet.",
     c_msg: "Message",
     c_send: "Send message",
     c_ok: "Thank you. This is a prototype, so your message is not sent yet.",
     c_e_msg: "Write a message first.",
     c_mail: "Or write to us at",
     privacy_h: "Privacy",
-    privacy_lead: "What we keep about you, who can see it, and how it is protected.",
+    privacy_lead:
+      "What we keep about you, who can see it, and how it is protected.",
     pv1_h: "What we keep",
-    pv1_p: "Your name, email, earnings, bills, helper payments and requests. In this prototype everything, including passwords, is saved unencrypted in this browser.",
+    pv1_p:
+      "Your name, email, earnings, bills, helper payments and requests. In this prototype everything, including passwords, is saved unencrypted in this browser.",
     pv2_h: "Who can see it",
-    pv2_p: "You see all of your own data. A lender can see a worker's earnings history and stability score, so they can review a request.",
+    pv2_p:
+      "You see all of your own data. A lender can see a worker's earnings history and stability score, so they can review a request.",
     pv3_h: "Your choices",
     pv3_p: "You can ask an admin to remove your account at any time.",
     pv4_h: "How it is protected",
-    pv4_p: "Every form is checked before it is saved, and every page only opens for the right type of account.",
+    pv4_p:
+      "Every form is checked before it is saved, and every page only opens for the right type of account.",
     forgot_h: "Reset your password",
-    forgot_p: "Password reset is not active in this prototype, so no email will be sent.",
+    forgot_p:
+      "Password reset is not active in this prototype, so no email will be sent.",
     forgot_btn: "Send reset link",
     forgot_ok: "This is a prototype, so no reset email is sent yet.",
     back_login: "Back to log in",
@@ -301,7 +322,8 @@ const texts = {
     no_data: "Not enough data",
     ran_eq: "This week matches your salary exactly. Nothing moved.",
     welcome_h: "Welcome to Ballin",
-    welcome_p: "Add your first earning and we will split it into your five boxes.",
+    welcome_p:
+      "Add your first earning and we will split it into your five boxes.",
     add_first: "Add your first earning",
     noearn: "No earnings yet. Add your first earning.",
     nomoves: "No moves yet. They appear here after your first earning.",
@@ -319,7 +341,8 @@ const texts = {
     login: "دخول",
     signup: "إنشاء حساب",
     hero_h: "دخل متقلب. راتب ثابت.",
-    hero_p: "بالين يقسّم كل ما تكسبه على خمسة صناديق ويدفع لك نفس الراتب كل أسبوع، فلا يوقف الأسبوع الضعيف فواتيرك.",
+    hero_p:
+      "بالين يقسّم كل ما تكسبه على خمسة صناديق ويدفع لك نفس الراتب كل أسبوع، فلا يوقف الأسبوع الضعيف فواتيرك.",
     cta1: "أنشئ حساباً مجانياً",
     hero_note: "مجاني للبدء. يعمل على هاتفك.",
     how_h: "كيف يعمل",
@@ -343,7 +366,8 @@ const texts = {
     savings_d: "وسادتك للأسابيع الضعيفة.",
     wages_d: "لدفع مساعديك.",
     feat_h: "مصمم لمن يتقاضون دخلاً متفاوتاً",
-    feat_p: "سائقو التاكسي والنجارون والعاملون لحسابهم: كل من يتغير دخله من أسبوع لآخر.",
+    feat_p:
+      "سائقو التاكسي والنجارون والعاملون لحسابهم: كل من يتغير دخله من أسبوع لآخر.",
     f1_h: "راتب أسبوعي ثابت",
     f1_p: "نفس المبلغ كل أسبوع حتى لو دخلك طلع ونزل.",
     f2_h: "تأمين ينمو معك",
@@ -357,7 +381,8 @@ const texts = {
     f6_h: "عربي وإنجليزي",
     f6_p: "بدّل اللغة في أي وقت. وكل رقم له شرح بسيط.",
     lend_h: "للمُقرضين",
-    lend_p: "اعرف مدى ثبات دخل العامل فعلاً. درجة الاستقرار تحوّل ثمانية أسابيع من الدخل إلى رقم واحد من 0 إلى 100.",
+    lend_p:
+      "اعرف مدى ثبات دخل العامل فعلاً. درجة الاستقرار تحوّل ثمانية أسابيع من الدخل إلى رقم واحد من 0 إلى 100.",
     lend_cta: "أنشئ حساب مُقرض",
     cta_h: "ابدأ بدفعتك القادمة",
     cta_p: "أنشئ حسابك في دقيقة وأضف أول دخل.",
@@ -468,7 +493,8 @@ const texts = {
     ins: "التأمين المدفوع",
     ins_d: "جزء من كل دخل، فيزيد لما تكسب أكثر.",
     chart: "أسابيعك بعد التسوية",
-    chart_d: "الأعمدة الفاتحة: ما كسبته. الداكنة: حصة المصروف منه. الخط: راتبك الثابت.",
+    chart_d:
+      "الأعمدة الفاتحة: ما كسبته. الداكنة: حصة المصروف منه. الخط: راتبك الثابت.",
     share: "أين تذهب فلوسك",
     share_d: "نسبة صناديقك اليوم.",
     add: "أضف دخلاً",
@@ -479,7 +505,8 @@ const texts = {
     save: "احفظ الدخل",
     goes: "سيذهب إلى",
     hist_e: "سجل الدخل",
-    hist_e_d: "الأحدث أولاً. لا يمكن تعديل الدخل القديم حتى تبقى صناديقك صحيحة.",
+    hist_e_d:
+      "الأحدث أولاً. لا يمكن تعديل الدخل القديم حتى تبقى صناديقك صحيحة.",
     latest: "آخر دخل",
     all: "عرض الكل",
     set_t: "نسب الصناديق",
@@ -563,18 +590,22 @@ const texts = {
     actions: "إجراءات",
 
     steady_h: "الأسبوع الضعيف لم يعد يؤلم",
-    steady_p: "دخلك يتقلب لكن راتبك لا. بالين يدفع لك متوسط أسابيعك الأخيرة، فلا يتوقف الإيجار والأكل بسبب أسبوع سيئ.",
+    steady_p:
+      "دخلك يتقلب لكن راتبك لا. بالين يدفع لك متوسط أسابيعك الأخيرة، فلا يتوقف الإيجار والأكل بسبب أسبوع سيئ.",
     who_h: "مصمم لأناس مثل هؤلاء",
     who_p: "ثلاثة عمال، وثلاث طرق مختلفة للدفع.",
     ahmed_n: "أحمد",
     ahmed_j: "سائق تاكسي",
-    ahmed_s: "الأجرة تتغير كل يوم. الآن فواتير الهاتف والجراج مغطاة قبل أن يصرف.",
+    ahmed_s:
+      "الأجرة تتغير كل يوم. الآن فواتير الهاتف والجراج مغطاة قبل أن يصرف.",
     hassan_n: "حسن",
     hassan_j: "نجار",
-    hassan_s: "يقبض دفعات كبيرة بعد كل شغلانة. الآن راتبه الأسبوعي ومساعدوه مخطط لهم.",
+    hassan_s:
+      "يقبض دفعات كبيرة بعد كل شغلانة. الآن راتبه الأسبوعي ومساعدوه مخطط لهم.",
     mona_n: "منى",
     mona_j: "مصممة مستقلة",
-    mona_s: "العملاء يتأخرون في الدفع. ترى كل فاتورة قبل موعدها وتُري المُقرضين سجلاً ثابتاً.",
+    mona_s:
+      "العملاء يتأخرون في الدفع. ترى كل فاتورة قبل موعدها وتُري المُقرضين سجلاً ثابتاً.",
     pt1: "راتب ثابت كل أسبوع",
     pt2: "الفواتير والمساعدون يُدفعون من الصندوق المناسب",
     pt3: "إثبات دخل يثق به المُقرضون",
@@ -582,11 +613,14 @@ const texts = {
     about_h: "عن بالين",
     about_lead: "بالين يساعد من يتقاضون دخلاً متفاوتاً على العيش بدخل ثابت.",
     about_a_h: "ماذا يفعل بالين",
-    about_a_p: "كل دفعة تستلمها تُقسَّم على خمسة صناديق: المصروف والتأمين والفواتير والمدخرات والأجور. وكل أسبوع تقبض نفس الراتب المحسوب من أسابيعك الأخيرة. الأسابيع الجيدة تملأ مدخراتك والضعيفة تسحب منها.",
+    about_a_p:
+      "كل دفعة تستلمها تُقسَّم على خمسة صناديق: المصروف والتأمين والفواتير والمدخرات والأجور. وكل أسبوع تقبض نفس الراتب المحسوب من أسابيعك الأخيرة. الأسابيع الجيدة تملأ مدخراتك والضعيفة تسحب منها.",
     about_b_h: "لمن هو",
-    about_b_p: "سائقو التاكسي والنجارون والعاملون لحسابهم وكل من يتغير دخله من أسبوع لآخر. ويستطيع المُقرضون أيضاً استخدام بالين لمعرفة مدى ثبات دخل العامل فعلاً.",
+    about_b_p:
+      "سائقو التاكسي والنجارون والعاملون لحسابهم وكل من يتغير دخله من أسبوع لآخر. ويستطيع المُقرضون أيضاً استخدام بالين لمعرفة مدى ثبات دخل العامل فعلاً.",
     about_c_h: "ملاحظة عن الأموال",
-    about_c_p: "هذه النسخة نموذج أولي لمشروع. كل المبالغ تجريبية ولا تتحرك أي أموال حقيقية في أي بنك.",
+    about_c_p:
+      "هذه النسخة نموذج أولي لمشروع. كل المبالغ تجريبية ولا تتحرك أي أموال حقيقية في أي بنك.",
     contact_h: "تواصل معنا",
     contact_p: "أسئلة أو أفكار؟ هذه نسخة تجريبية والنموذج لا يرسل الرسائل بعد.",
     c_msg: "الرسالة",
@@ -597,9 +631,11 @@ const texts = {
     privacy_h: "الخصوصية",
     privacy_lead: "ما نحتفظ به عنك، ومن يستطيع رؤيته، وكيف نحميه.",
     pv1_h: "ما نحتفظ به",
-    pv1_p: "اسمك وبريدك ودخلك وفواتيرك ومدفوعات مساعديك وطلباتك. في هذه النسخة يُحفظ كل شيء، ومنه كلمات المرور، دون تشفير في هذا المتصفح.",
+    pv1_p:
+      "اسمك وبريدك ودخلك وفواتيرك ومدفوعات مساعديك وطلباتك. في هذه النسخة يُحفظ كل شيء، ومنه كلمات المرور، دون تشفير في هذا المتصفح.",
     pv2_h: "من يستطيع رؤيته",
-    pv2_p: "ترى كل بياناتك. ويستطيع المُقرض رؤية سجل دخل العامل ودرجة استقراره ليراجع الطلب.",
+    pv2_p:
+      "ترى كل بياناتك. ويستطيع المُقرض رؤية سجل دخل العامل ودرجة استقراره ليراجع الطلب.",
     pv3_h: "خياراتك",
     pv3_p: "يمكنك أن تطلب من المدير حذف حسابك في أي وقت.",
     pv4_h: "كيف نحميه",
@@ -642,8 +678,10 @@ function applyPage() {
   html.dataset.theme = theme;
   html.dataset.bsTheme = theme;
 
-  const bootstrapFile = language === "ar" ? "bootstrap.rtl.min.css" : "bootstrap.min.css";
-  $("bootstrapCss").href = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/" + bootstrapFile;
+  const bootstrapFile =
+    language === "ar" ? "bootstrap.rtl.min.css" : "bootstrap.min.css";
+  $("bootstrapCss").href =
+    "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/" + bootstrapFile;
 
   document.querySelectorAll("[data-i]").forEach((element) => {
     element.textContent = element.dataset.i ? t(element.dataset.i) : "";
@@ -661,17 +699,25 @@ function applyPage() {
     link.textContent = initials(currentName());
     avatar.replaceWith(link);
   }
-  document.querySelectorAll(".find").forEach((input) => (input.placeholder = t("search")));
+  document
+    .querySelectorAll(".find")
+    .forEach((input) => (input.placeholder = t("search")));
 
-  if (document.querySelector(".pnav") && roleOf(localStorage.getItem("ballin_user"))) {
+  if (
+    document.querySelector(".pnav") &&
+    roleOf(localStorage.getItem("ballin_user"))
+  ) {
     const login = document.querySelector(".pnav .btn-l");
     login.href = homePage[roleOf(localStorage.getItem("ballin_user"))];
     login.textContent = t("account");
-    document.querySelectorAll('a[href^="register"]').forEach((link) => link.classList.add("d-none"));
+    document
+      .querySelectorAll('a[href^="register"]')
+      .forEach((link) => link.classList.add("d-none"));
   }
 
   $("langButton").textContent = t("lang");
-  $("themeButton").textContent = theme === "dark" ? "☀ " + t("light") : "☾ " + t("dark");
+  $("themeButton").textContent =
+    theme === "dark" ? "☀ " + t("light") : "☾ " + t("dark");
 }
 
 function setupToggles() {
@@ -721,17 +767,39 @@ function weeksAgo(dateText) {
 }
 
 function daysUntil(dateText) {
-  return Math.round((new Date(dateText + "T12:00:00") - new Date(today() + "T12:00:00")) / 86400000);
+  return Math.round(
+    (new Date(dateText + "T12:00:00") - new Date(today() + "T12:00:00")) /
+      86400000,
+  );
 }
 
 const WORKER_FIELDS = [
-  "percentages", "balances", "salary", "autoSalary", "insurancePaid", "totalIncome",
-  "lastSalaryWeek", "salaryMoved", "debt", "weekStart", "weeklyEarnings", "earnings", "transactions", "bills", "wagePayments",
+  "percentages",
+  "balances",
+  "salary",
+  "autoSalary",
+  "insurancePaid",
+  "totalIncome",
+  "lastSalaryWeek",
+  "salaryMoved",
+  "debt",
+  "weekStart",
+  "weeklyEarnings",
+  "earnings",
+  "transactions",
+  "bills",
+  "wagePayments",
 ];
 
 function createEmptyWorker() {
   return {
-    percentages: { spending: 40, insurance: 10, bills: 20, savings: 20, wages: 10 },
+    percentages: {
+      spending: 40,
+      insurance: 10,
+      bills: 20,
+      savings: 20,
+      wages: 10,
+    },
     balances: { spending: 0, insurance: 0, bills: 0, savings: 0, wages: 0 },
     salary: 0,
     autoSalary: true,
@@ -748,8 +816,20 @@ function createEmptyWorker() {
 
 function createAhmedData() {
   return {
-    percentages: { spending: 40, insurance: 10, bills: 20, savings: 20, wages: 10 },
-    balances: { spending: 640, insurance: 1620, bills: 2480, savings: 3480, wages: 1320 },
+    percentages: {
+      spending: 40,
+      insurance: 10,
+      bills: 20,
+      savings: 20,
+      wages: 10,
+    },
+    balances: {
+      spending: 640,
+      insurance: 1620,
+      bills: 2480,
+      savings: 3480,
+      wages: 1320,
+    },
     salary: 820,
     autoSalary: false,
     insurancePaid: 1620,
@@ -765,11 +845,41 @@ function createAhmedData() {
       { date: today(-30), amount: 2800, note: "Wedding hire" },
     ],
     transactions: [
-      { date: today(-1), box: "spending", amount: 240, direction: "in", source: "earning" },
-      { date: today(-1), box: "insurance", amount: 60, direction: "in", source: "earning" },
-      { date: today(-2), box: "bills", amount: 760, direction: "out", source: "bill" },
-      { date: today(-4), box: "wages", amount: 300, direction: "out", source: "wage" },
-      { date: today(-7), box: "savings", amount: 400, direction: "in", source: "salary" },
+      {
+        date: today(-1),
+        box: "spending",
+        amount: 240,
+        direction: "in",
+        source: "earning",
+      },
+      {
+        date: today(-1),
+        box: "insurance",
+        amount: 60,
+        direction: "in",
+        source: "earning",
+      },
+      {
+        date: today(-2),
+        box: "bills",
+        amount: 760,
+        direction: "out",
+        source: "bill",
+      },
+      {
+        date: today(-4),
+        box: "wages",
+        amount: 300,
+        direction: "out",
+        source: "wage",
+      },
+      {
+        date: today(-7),
+        box: "savings",
+        amount: 400,
+        direction: "in",
+        source: "salary",
+      },
     ],
     bills: [
       { id: 1, name: "Car licence", amount: 2600, due: today(-3), paid: false },
@@ -778,7 +888,12 @@ function createAhmedData() {
       { id: 4, name: "Electricity", amount: 760, due: today(-6), paid: true },
     ],
     wagePayments: [
-      { date: today(-4), helper: "Mostafa", amount: 300, note: "Washing the car" },
+      {
+        date: today(-4),
+        helper: "Mostafa",
+        amount: 300,
+        note: "Washing the car",
+      },
       { date: today(-11), helper: "Karim", amount: 250, note: "Weekend help" },
     ],
   };
@@ -786,8 +901,20 @@ function createAhmedData() {
 
 function createHassanData() {
   return {
-    percentages: { spending: 40, insurance: 10, bills: 20, savings: 20, wages: 10 },
-    balances: { spending: 900, insurance: 1100, bills: 1500, savings: 2000, wages: 700 },
+    percentages: {
+      spending: 40,
+      insurance: 10,
+      bills: 20,
+      savings: 20,
+      wages: 10,
+    },
+    balances: {
+      spending: 900,
+      insurance: 1100,
+      bills: 1500,
+      savings: 2000,
+      wages: 700,
+    },
     salary: 1000,
     autoSalary: false,
     insurancePaid: 1100,
@@ -800,11 +927,29 @@ function createHassanData() {
       { date: today(-16), amount: 5200, note: "Wardrobe order" },
     ],
     transactions: [
-      { date: mondayOf(today()), box: "spending", amount: 1200, direction: "in", source: "earning" },
-      { date: mondayOf(today()), box: "insurance", amount: 300, direction: "in", source: "earning" },
+      {
+        date: mondayOf(today()),
+        box: "spending",
+        amount: 1200,
+        direction: "in",
+        source: "earning",
+      },
+      {
+        date: mondayOf(today()),
+        box: "insurance",
+        amount: 300,
+        direction: "in",
+        source: "earning",
+      },
     ],
     bills: [
-      { id: 1, name: "Workshop rent", amount: 1200, due: today(5), paid: false },
+      {
+        id: 1,
+        name: "Workshop rent",
+        amount: 1200,
+        due: today(5),
+        paid: false,
+      },
     ],
     wagePayments: [],
   };
@@ -817,7 +962,15 @@ function createStore() {
       "hassan@ballin.app": createHassanData(),
     },
     requests: [
-      { id: 1, worker: "Ahmed", email: "ahmed@ballin.app", type: "advance", amount: 1500, status: "pending", date: today(-2) },
+      {
+        id: 1,
+        worker: "Ahmed",
+        email: "ahmed@ballin.app",
+        type: "advance",
+        amount: 1500,
+        status: "pending",
+        date: today(-2),
+      },
     ],
     users: [
       { id: 1, name: "Mariam", email: "admin@ballin.app", role: "admin" },
@@ -832,16 +985,14 @@ function loadStore() {
   try {
     const saved = JSON.parse(localStorage.getItem("ballin_store"));
     if (saved && saved.members) return saved;
-  } catch (error) {
-  }
+  } catch (error) {}
   return createStore();
 }
 
 function writeStore() {
   try {
     localStorage.setItem("ballin_store", JSON.stringify(store));
-  } catch (error) {
-  }
+  } catch (error) {}
 }
 
 function currentEmail() {
@@ -855,7 +1006,9 @@ function currentName() {
 
 function rollWeeks(member) {
   const monday = mondayOf(today());
-  const passed = member.weekStart ? Math.min(8, Math.max(0, weeksAgo(member.weekStart))) : 0;
+  const passed = member.weekStart
+    ? Math.min(8, Math.max(0, weeksAgo(member.weekStart)))
+    : 0;
   for (let i = 0; i < passed; i++) {
     member.weeklyEarnings.shift();
     member.weeklyEarnings.push(0);
@@ -871,13 +1024,15 @@ if (!store.adminsAdded) {
   });
   ["Yara", "Esraa", "Razan"].forEach((name, index) => {
     const email = name.toLowerCase() + "@ballin.app";
-    if (!store.users.some((user) => user.email === email)) store.users.push({ id: 5 + index, name, email, role: "admin" });
+    if (!store.users.some((user) => user.email === email))
+      store.users.push({ id: 5 + index, name, email, role: "admin" });
   });
   store.adminsAdded = true;
 }
 Object.values(store.members).forEach((member) => {
   const weeks = fullWeeks(member.weeklyEarnings);
-  const average = weeks.reduce((sum, value) => sum + value, 0) / (weeks.length || 1);
+  const average =
+    weeks.reduce((sum, value) => sum + value, 0) / (weeks.length || 1);
   member.autoSalary = true;
   member.salary = Math.round((average * member.percentages.spending) / 100);
 });
@@ -886,9 +1041,22 @@ if (!store.historyFixed) {
     const member = store.members[email];
     if (!member) return;
     BOXES.forEach((box) => {
-      const net = member.transactions.filter((move) => move.box === box).reduce((sum, move) => sum + (move.direction === "in" ? move.amount : -move.amount), 0);
+      const net = member.transactions
+        .filter((move) => move.box === box)
+        .reduce(
+          (sum, move) =>
+            sum + (move.direction === "in" ? move.amount : -move.amount),
+          0,
+        );
       const gap = Math.round((member.balances[box] - net) * 100) / 100;
-      if (gap) member.transactions.push({ date: today(-31), box, amount: Math.abs(gap), direction: gap > 0 ? "in" : "out", source: "open" });
+      if (gap)
+        member.transactions.push({
+          date: today(-31),
+          box,
+          amount: Math.abs(gap),
+          direction: gap > 0 ? "in" : "out",
+          source: "open",
+        });
     });
   });
   store.historyFixed = true;
@@ -896,10 +1064,14 @@ if (!store.historyFixed) {
 store.funds = store.funds || {};
 writeStore();
 
-let data = Object.assign({}, store.members[currentEmail()] || createEmptyWorker(), {
-  requests: store.requests,
-  users: store.users,
-});
+let data = Object.assign(
+  {},
+  store.members[currentEmail()] || createEmptyWorker(),
+  {
+    requests: store.requests,
+    users: store.users,
+  },
+);
 
 function saveData() {
   if (document.body.dataset.role === "worker") {
@@ -912,7 +1084,10 @@ function saveData() {
   writeStore();
 }
 
-const jobs = { "ahmed@ballin.app": "job_taxi", "hassan@ballin.app": "job_carp" };
+const jobs = {
+  "ahmed@ballin.app": "job_taxi",
+  "hassan@ballin.app": "job_carp",
+};
 function jobText(email) {
   const user = store.users.find((item) => item.email === email);
   if (user && user.job) return user.job;
@@ -926,14 +1101,22 @@ const workers = store.users
       name: user.name,
       email: user.email,
       job: () => clean(jobText(user.email)),
-      lastEarning: () => (member.earnings.length ? member.earnings[0].date : "—"),
+      lastEarning: () =>
+        member.earnings.length ? member.earnings[0].date : "—",
       weeks: () => fullWeeks(member.weeklyEarnings),
     };
   });
 
 function creditBox(box, amount, source, account = data) {
-  account.balances[box] = Math.round((account.balances[box] + amount) * 100) / 100;
-  account.transactions.unshift({ date: today(), box, amount, direction: "in", source });
+  account.balances[box] =
+    Math.round((account.balances[box] + amount) * 100) / 100;
+  account.transactions.unshift({
+    date: today(),
+    box,
+    amount,
+    direction: "in",
+    source,
+  });
   return { ok: true };
 }
 
@@ -942,7 +1125,13 @@ function debitBox(box, amount, source) {
     return { ok: false, missing: amount - data.balances[box] };
   }
   data.balances[box] = Math.round((data.balances[box] - amount) * 100) / 100;
-  data.transactions.unshift({ date: today(), box, amount, direction: "out", source });
+  data.transactions.unshift({
+    date: today(),
+    box,
+    amount,
+    direction: "out",
+    source,
+  });
   return { ok: true };
 }
 
@@ -976,9 +1165,12 @@ function updateAutoSalary() {
 
 function stabilityScore(weeklyTotals) {
   if (weeklyTotals.length < 4) return null;
-  const average = weeklyTotals.reduce((sum, value) => sum + value, 0) / weeklyTotals.length;
+  const average =
+    weeklyTotals.reduce((sum, value) => sum + value, 0) / weeklyTotals.length;
   if (average === 0) return 0;
-  const variance = weeklyTotals.reduce((sum, value) => sum + (value - average) ** 2, 0) / weeklyTotals.length;
+  const variance =
+    weeklyTotals.reduce((sum, value) => sum + (value - average) ** 2, 0) /
+    weeklyTotals.length;
   const score = 100 - (Math.sqrt(variance) / average) * 100;
   return Math.max(0, Math.min(100, Math.round(score)));
 }
@@ -989,23 +1181,31 @@ function $(id) {
 
 function filterRows(input) {
   const word = input.value.trim().toLowerCase();
-  $(input.dataset.rows).querySelectorAll("tr").forEach((row) => {
-    const role = row.querySelector("select");
-    const text = [...row.cells].map((cell) => (role && cell.contains(role) ? role.selectedOptions[0].text : cell.textContent));
-    row.hidden = !text.join(" ").toLowerCase().includes(word);
-  });
+  $(input.dataset.rows)
+    .querySelectorAll("tr")
+    .forEach((row) => {
+      const role = row.querySelector("select");
+      const text = [...row.cells].map((cell) =>
+        role && cell.contains(role)
+          ? role.selectedOptions[0].text
+          : cell.textContent,
+      );
+      row.hidden = !text.join(" ").toLowerCase().includes(word);
+    });
 }
 
 function setupSearch() {
-  ["earningRows", "billRows", "historyRows", "helperRows", "userRows"].filter($).forEach((id) => {
-    const input = document.createElement("input");
-    input.type = "search";
-    input.className = "field find mb-2";
-    input.dataset.rows = id;
-    input.oninput = () => filterRows(input);
-    const table = $(id).closest("table");
-    (table.closest(".tw") || table).before(input);
-  });
+  ["earningRows", "billRows", "historyRows", "helperRows", "userRows"]
+    .filter($)
+    .forEach((id) => {
+      const input = document.createElement("input");
+      input.type = "search";
+      input.className = "field find mb-2";
+      input.dataset.rows = id;
+      input.oninput = () => filterRows(input);
+      const table = $(id).closest("table");
+      (table.closest(".tw") || table).before(input);
+    });
 }
 
 function fill(id, html) {
@@ -1037,11 +1237,19 @@ function boxName(box) {
 }
 
 function cssColor(name) {
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  return getComputedStyle(document.documentElement)
+    .getPropertyValue(name)
+    .trim();
 }
 
 function initials(name) {
-  return name.trim().split(" ").filter((word) => word && word[0] !== "(").map((word) => word[0]).slice(0, 2).join("");
+  return name
+    .trim()
+    .split(" ")
+    .filter((word) => word && word[0] !== "(")
+    .map((word) => word[0])
+    .slice(0, 2)
+    .join("");
 }
 
 function avatarHtml(name) {
@@ -1060,7 +1268,9 @@ function showFieldError(field, message, key) {
 
 function clearFieldErrors(form) {
   form.querySelectorAll(".err[data-auto]").forEach((span) => span.remove());
-  form.querySelectorAll(".bad").forEach((field) => field.classList.remove("bad"));
+  form
+    .querySelectorAll(".bad")
+    .forEach((field) => field.classList.remove("bad"));
 }
 
 function checkForm(form) {
@@ -1070,11 +1280,15 @@ function checkForm(form) {
     if (field.checkValidity()) return;
     ok = false;
     const state = field.validity;
-    const key = state.valueMissing ? "e_req"
-      : state.typeMismatch ? "e_email"
-      : state.rangeOverflow && field.type === "date" ? "e_future"
-      : field.type === "date" ? "e_date"
-      : "e_num";
+    const key = state.valueMissing
+      ? "e_req"
+      : state.typeMismatch
+        ? "e_email"
+        : state.rangeOverflow && field.type === "date"
+          ? "e_future"
+          : field.type === "date"
+            ? "e_date"
+            : "e_num";
     showFieldError(field, t(key), key);
   });
   return ok;
@@ -1088,7 +1302,10 @@ function showToast(message, isError = false) {
   toast.innerHTML = `<i class="bi bi-${icon}"></i><span>${clean(message || t("oops"))}</span>`;
   toast.className = "toast-msg show" + (isError ? " err" : "");
   toast.onclick = () => (toast.className = "toast-msg");
-  toastTimer = setTimeout(() => (toast.className = "toast-msg"), isError ? 4500 : 2800);
+  toastTimer = setTimeout(
+    () => (toast.className = "toast-msg"),
+    isError ? 4500 : 2800,
+  );
 }
 
 function tagHtml(status) {
@@ -1099,12 +1316,17 @@ function tagHtml(status) {
 const charts = {};
 function drawChart(canvasId, config) {
   if (charts[canvasId]) charts[canvasId].destroy();
-  if (Chart.defaults) Chart.defaults.font.family = "Space Grotesk, Cairo, sans-serif";
+  if (Chart.defaults)
+    Chart.defaults.font.family = "Space Grotesk, Cairo, sans-serif";
   charts[canvasId] = new Chart($(canvasId), config);
 }
 
 function axisStyle() {
-  return { grid: { color: cssColor("--line") }, border: { display: false }, ticks: { color: cssColor("--muted") } };
+  return {
+    grid: { color: cssColor("--line") },
+    border: { display: false },
+    ticks: { color: cssColor("--muted") },
+  };
 }
 
 function axisStyleNoGrid() {
@@ -1112,11 +1334,21 @@ function axisStyleNoGrid() {
 }
 
 function legendStyle() {
-  return { position: "bottom", labels: { usePointStyle: true, color: cssColor("--ink"), font: { family: "Space Grotesk, Cairo, sans-serif" } } };
+  return {
+    position: "bottom",
+    labels: {
+      usePointStyle: true,
+      color: cssColor("--ink"),
+      font: { family: "Space Grotesk, Cairo, sans-serif" },
+    },
+  };
 }
 
 function weekLabels(count) {
-  return Array.from({ length: count }, (item, index) => t("week_n") + " " + (index + 1));
+  return Array.from(
+    { length: count },
+    (item, index) => t("week_n") + " " + (index + 1),
+  );
 }
 
 function dueLabel(bill) {
@@ -1134,7 +1366,12 @@ function billBannerHtml() {
 
   const anyLate = urgent.some((bill) => daysUntil(bill.due) < 0);
   const title = urgent.length === 1 ? t("bn1") : t("bnN", { n: urgent.length });
-  const details = urgent.map((bill) => `${clean(tr(bill.name))} · ${money(bill.amount)} · ${dueLabel(bill)}`).join("  |  ");
+  const details = urgent
+    .map(
+      (bill) =>
+        `${clean(tr(bill.name))} · ${money(bill.amount)} · ${dueLabel(bill)}`,
+    )
+    .join("  |  ");
   return `
     <div class="banner ${anyLate ? "late" : ""}">
       <div style="font-size:1.5rem">${anyLate ? "⚠️" : "🔔"}</div>
@@ -1154,21 +1391,25 @@ function welcomeHtml() {
 
 function boxTilesHtml() {
   const biggest = Math.max(1, ...Object.values(data.balances));
-  const tiles = BOXES.map((box) => `
+  const tiles = BOXES.map(
+    (box) => `
     <div class="tile" style="--c:${BOX_COLORS[box]}">
       <b>${boxName(box)}</b>
       <div class="bal">${money(data.balances[box])}</div>
       <div class="meter"><i style="width:${(data.balances[box] / biggest) * 100}%"></i></div>
       <div class="s">${data.percentages[box]}% ${t("of_each")}. ${t(box + "_d")}</div>
-    </div>`);
+    </div>`,
+  );
   return `<div class="tiles">${tiles.join("")}</div>`;
 }
 
 function splitPreviewHtml(amount) {
   if (!(amount > 0)) return "";
   const parts = splitEarning(amount);
-  const rows = BOXES.map((box) => `
-    <div style="--c:${BOX_COLORS[box]}"><span>${boxName(box)}</span><b>${money(parts[box])}</b></div>`);
+  const rows = BOXES.map(
+    (box) => `
+    <div style="--c:${BOX_COLORS[box]}"><span>${boxName(box)}</span><b>${money(parts[box])}</b></div>`,
+  );
   return `<small class="hint mb-0">${t("goes")}</small>${rows.join("")}`;
 }
 
@@ -1177,16 +1418,37 @@ function showHome() {
   const ring = document.querySelector(".ring");
   if (!ring) return;
   ring.querySelector("b").textContent = score;
-  ring.querySelectorAll("circle")[1].setAttribute("stroke-dasharray", `${(440 * score) / 100} 440`);
+  ring
+    .querySelectorAll("circle")[1]
+    .setAttribute("stroke-dasharray", `${(440 * score) / 100} 440`);
 }
 
 const demoArabic = {
-  "Mariam": "مريم", "Ahmed": "أحمد", "Hassan": "حسن", "Layla": "ليلى", "Yara": "يارا", "Esraa": "إسراء", "Razan": "رزان",
-  "Airport run": "توصيلة المطار", "Cairo trip": "مشوار القاهرة", "Weekend trips": "مشاوير الإجازة", "Evening shifts": "ورديات المساء",
-  "Hotel transfers": "توصيلات الفنادق", "Wedding hire": "إيجار فرح", "Kitchen cabinets": "دواليب مطبخ", "Door frames": "حلوق أبواب",
-  "Wardrobe order": "طلبية دولاب", "Car licence": "رخصة السيارة", "Garage rent": "إيجار الجراج", "Phone line": "خط الهاتف",
-  "Electricity": "الكهرباء", "Workshop rent": "إيجار الورشة", "Mostafa": "مصطفى", "Karim": "كريم",
-  "Washing the car": "غسيل السيارة", "Weekend help": "مساعدة في الإجازة",
+  Mariam: "مريم",
+  Ahmed: "أحمد",
+  Hassan: "حسن",
+  Layla: "ليلى",
+  Yara: "يارا",
+  Esraa: "إسراء",
+  Razan: "رزان",
+  "Airport run": "توصيلة المطار",
+  "Cairo trip": "مشوار القاهرة",
+  "Weekend trips": "مشاوير الإجازة",
+  "Evening shifts": "ورديات المساء",
+  "Hotel transfers": "توصيلات الفنادق",
+  "Wedding hire": "إيجار فرح",
+  "Kitchen cabinets": "دواليب مطبخ",
+  "Door frames": "حلوق أبواب",
+  "Wardrobe order": "طلبية دولاب",
+  "Car licence": "رخصة السيارة",
+  "Garage rent": "إيجار الجراج",
+  "Phone line": "خط الهاتف",
+  Electricity: "الكهرباء",
+  "Workshop rent": "إيجار الورشة",
+  Mostafa: "مصطفى",
+  Karim: "كريم",
+  "Washing the car": "غسيل السيارة",
+  "Weekend help": "مساعدة في الإجازة",
 };
 
 function tr(value) {
@@ -1209,50 +1471,109 @@ function showDashboard() {
   $("kpiSalary").textContent = money(data.salary);
   fill("boxTiles", boxTilesHtml());
 
-  const nextBills = data.bills.filter((bill) => !bill.paid).sort((a, b) => a.due.localeCompare(b.due)).slice(0, 5);
-  fill("nextBills", nextBills.length
-    ? nextBills.map((bill) => `
+  const nextBills = data.bills
+    .filter((bill) => !bill.paid)
+    .sort((a, b) => a.due.localeCompare(b.due))
+    .slice(0, 5);
+  fill(
+    "nextBills",
+    nextBills.length
+      ? nextBills
+          .map(
+            (bill) => `
         <div class="line-row">
           <div>${clean(tr(bill.name))}<div class="hint mb-0">${dueLabel(bill)}</div></div>
           <b>${money(bill.amount)}</b>
-        </div>`).join("")
-    : `<div class="empty">${t("nobills")}</div>`);
+        </div>`,
+          )
+          .join("")
+      : `<div class="empty">${t("nobills")}</div>`,
+  );
 
-  fill("latestEarnings", data.earnings.length
-    ? data.earnings.slice(0, 10).map((earning) => `
+  fill(
+    "latestEarnings",
+    data.earnings.length
+      ? data.earnings
+          .slice(0, 10)
+          .map(
+            (earning) => `
         <div class="line-row">
           <div>${clean(tr(earning.note)) || "—"}<div class="hint mb-0">${earning.date}</div></div>
           <b>+${money(earning.amount)}</b>
-        </div>`).join("")
-    : `<div class="empty">${t("noearn")}</div>`);
+        </div>`,
+          )
+          .join("")
+      : `<div class="empty">${t("noearn")}</div>`,
+  );
 
   drawDashboardCharts();
 }
 
 function drawDashboardCharts() {
   const labels = weekLabels(8);
-  const spendingParts = data.weeklyEarnings.map((value) => (value * data.percentages.spending) / 100);
+  const spendingParts = data.weeklyEarnings.map(
+    (value) => (value * data.percentages.spending) / 100,
+  );
 
   drawChart("weeklyChart", {
     type: "bar",
     data: {
       labels,
       datasets: [
-        { type: "line", label: t("steady"), data: labels.map(() => data.salary), borderColor: "#e3a21a", borderWidth: 3, pointRadius: 0, order: 0 },
-        { label: t("earnings"), data: data.weeklyEarnings, backgroundColor: cssColor("--lav"), borderRadius: 6, barPercentage: 0.8, grouped: false, order: 2 },
-        { label: t("spending"), data: spendingParts, backgroundColor: "#8b5cf6", borderRadius: 6, barPercentage: 0.45, grouped: false, order: 1 },
+        {
+          type: "line",
+          label: t("steady"),
+          data: labels.map(() => data.salary),
+          borderColor: "#e3a21a",
+          borderWidth: 3,
+          pointRadius: 0,
+          order: 0,
+        },
+        {
+          label: t("earnings"),
+          data: data.weeklyEarnings,
+          backgroundColor: cssColor("--lav"),
+          borderRadius: 6,
+          barPercentage: 0.8,
+          grouped: false,
+          order: 2,
+        },
+        {
+          label: t("spending"),
+          data: spendingParts,
+          backgroundColor: "#8b5cf6",
+          borderRadius: 6,
+          barPercentage: 0.45,
+          grouped: false,
+          order: 1,
+        },
       ],
     },
-    options: { maintainAspectRatio: false, plugins: { legend: legendStyle() }, scales: { y: axisStyle(), x: axisStyleNoGrid() } },
+    options: {
+      maintainAspectRatio: false,
+      plugins: { legend: legendStyle() },
+      scales: { y: axisStyle(), x: axisStyleNoGrid() },
+    },
   });
 
   drawChart("boxChart", {
     type: "doughnut",
     data: {
       labels: BOXES.map(boxName),
-      datasets: [{ data: BOXES.map((box) => data.balances[box]), backgroundColor: BOXES.map((box) => BOX_COLORS[box]), borderColor: cssColor("--card"), borderWidth: 3 }],
+      datasets: [
+        {
+          data: BOXES.map((box) => data.balances[box]),
+          backgroundColor: BOXES.map((box) => BOX_COLORS[box]),
+          borderColor: cssColor("--card"),
+          borderWidth: 3,
+        },
+      ],
     },
-    options: { maintainAspectRatio: false, cutout: "62%", plugins: { legend: legendStyle() } },
+    options: {
+      maintainAspectRatio: false,
+      cutout: "62%",
+      plugins: { legend: legendStyle() },
+    },
   });
 }
 
@@ -1264,7 +1585,8 @@ function runWeeklySalary() {
   }
   const again = data.lastSalaryWeek === monday;
   const done = again ? data.salaryMoved || 0 : 0;
-  const gap = (data.weeklyEarnings[7] * data.percentages.spending) / 100 - data.salary;
+  const gap =
+    (data.weeklyEarnings[7] * data.percentages.spending) / 100 - data.salary;
   const diff = Math.round((gap - done) * 100) / 100;
   const from = diff > 0 ? "spending" : "savings";
   const moved = Math.min(Math.abs(diff), data.balances[from]);
@@ -1299,23 +1621,35 @@ function setupEarnings() {
 
     const parts = splitEarning(amount);
     BOXES.forEach((box) => creditBox(box, parts[box], "earning"));
-    const repay = Math.round(Math.min(data.debt || 0, parts.spending * 0.2) * 100) / 100;
+    const repay =
+      Math.round(Math.min(data.debt || 0, parts.spending * 0.2) * 100) / 100;
     if (repay > 0) {
       debitBox("spending", repay, "repay");
       data.debt = Math.round((data.debt - repay) * 100) / 100;
       let left = repay;
-      data.requests.filter((item) => item.email === currentEmail() && item.status === "approved" && item.owed > 0).forEach((item) => {
-        const part = Math.min(left, item.owed);
-        item.owed -= part;
-        left -= part;
-        store.funds[item.lender] += part;
-      });
+      data.requests
+        .filter(
+          (item) =>
+            item.email === currentEmail() &&
+            item.status === "approved" &&
+            item.owed > 0,
+        )
+        .forEach((item) => {
+          const part = Math.min(left, item.owed);
+          item.owed -= part;
+          left -= part;
+          store.funds[item.lender] += part;
+        });
     }
     data.totalIncome += amount;
     data.insurancePaid += parts.insurance;
     const index = 7 - weeksAgo($("date").value);
     if (index >= 0 && index <= 7) data.weeklyEarnings[index] += amount;
-    data.earnings.unshift({ date: $("date").value, amount, note: $("note").value });
+    data.earnings.unshift({
+      date: $("date").value,
+      amount,
+      note: $("note").value,
+    });
     data.earnings.sort((a, b) => b.date.localeCompare(a.date));
     updateAutoSalary();
     saveData();
@@ -1330,15 +1664,25 @@ function setupEarnings() {
 
 function showEarnings() {
   if (data.earnings.length === 0) {
-    fill("earningRows", `<tr><td colspan="3" class="empty">${t("noearn")}</td></tr>`);
+    fill(
+      "earningRows",
+      `<tr><td colspan="3" class="empty">${t("noearn")}</td></tr>`,
+    );
     return;
   }
-  fill("earningRows", data.earnings.map((earning) => `
+  fill(
+    "earningRows",
+    data.earnings
+      .map(
+        (earning) => `
     <tr>
       <td>${earning.date}</td>
       <td>${clean(tr(earning.note)) || "—"}</td>
       <td><b>+${money(earning.amount)}</b></td>
-    </tr>`).join(""));
+    </tr>`,
+      )
+      .join(""),
+  );
 }
 
 function setupBoxes() {
@@ -1362,7 +1706,9 @@ function setupBoxes() {
       $("pctTotal").parentElement.after(message);
       return;
     }
-    BOXES.forEach((box) => (data.percentages[box] = Number($("pct-" + box).value)));
+    BOXES.forEach(
+      (box) => (data.percentages[box] = Number($("pct-" + box).value)),
+    );
     updateAutoSalary();
     saveData();
     showBoxes();
@@ -1371,7 +1717,10 @@ function setupBoxes() {
 }
 
 function updatePercentTotal() {
-  const total = BOXES.reduce((sum, box) => sum + (Number($("pct-" + box).value) || 0), 0);
+  const total = BOXES.reduce(
+    (sum, box) => sum + (Number($("pct-" + box).value) || 0),
+    0,
+  );
   $("pctTotal").textContent = total + "%";
   $("pctTotal").style.color = total === 100 ? "var(--green)" : "var(--red)";
   return total;
@@ -1383,17 +1732,27 @@ function showBoxes() {
   updatePercentTotal();
 
   if (data.transactions.length === 0) {
-    fill("historyRows", `<tr><td colspan="5" class="empty">${t("nomoves")}</td></tr>`);
+    fill(
+      "historyRows",
+      `<tr><td colspan="5" class="empty">${t("nomoves")}</td></tr>`,
+    );
     return;
   }
-  fill("historyRows", data.transactions.map((move) => `
+  fill(
+    "historyRows",
+    data.transactions
+      .map(
+        (move) => `
     <tr>
       <td>${move.date}</td>
       <td><span style="color:${BOX_COLORS[move.box]}">●</span> ${boxName(move.box)}</td>
       <td><b>${money(move.amount)}</b></td>
       <td><span class="tag ${move.direction === "in" ? "" : "w"}">${t(move.direction)}</span></td>
       <td>${t("s_" + move.source)}</td>
-    </tr>`).join(""));
+    </tr>`,
+      )
+      .join(""),
+  );
 }
 
 function setupBills() {
@@ -1419,17 +1778,27 @@ function showBills() {
   $("billsBalance").textContent = money(data.balances.bills);
 
   if (data.bills.length === 0) {
-    fill("billRows", `<tr><td colspan="5" class="empty">${t("nobills")}</td></tr>`);
+    fill(
+      "billRows",
+      `<tr><td colspan="5" class="empty">${t("nobills")}</td></tr>`,
+    );
     return;
   }
-  fill("billRows", data.bills.map((bill) => `
+  fill(
+    "billRows",
+    data.bills
+      .map(
+        (bill) => `
     <tr>
       <td>${clean(tr(bill.name))}</td>
       <td><b>${money(bill.amount)}</b></td>
       <td>${bill.due}<div class="hint mb-0">${bill.paid ? "" : dueLabel(bill)}</div></td>
       <td><span class="tag ${bill.paid ? "" : "w"}">${t(bill.paid ? "paid" : "unpaid")}</span></td>
       <td>${bill.paid ? "" : `<button class="btn-o" onclick="payBill(${bill.id})">${t("pay")}</button>`}</td>
-    </tr>`).join(""));
+    </tr>`,
+      )
+      .join(""),
+  );
 }
 
 function payBill(id) {
@@ -1452,10 +1821,18 @@ function setupHelpers() {
     const amount = Number($("helperAmount").value);
     const result = debitBox("wages", amount, "wage");
     if (!result.ok) {
-      showFieldError($("helperAmount"), t("w_short", { m: number(result.missing) }));
+      showFieldError(
+        $("helperAmount"),
+        t("w_short", { m: number(result.missing) }),
+      );
       return;
     }
-    data.wagePayments.unshift({ date: today(), helper: $("helperName").value.trim(), amount, note: $("helperNote").value });
+    data.wagePayments.unshift({
+      date: today(),
+      helper: $("helperName").value.trim(),
+      amount,
+      note: $("helperNote").value,
+    });
     saveData();
     $("helperForm").reset();
     showHelpers();
@@ -1467,16 +1844,26 @@ function showHelpers() {
   $("wagesBalance").textContent = money(data.balances.wages);
 
   if (data.wagePayments.length === 0) {
-    fill("helperRows", `<tr><td colspan="4" class="empty">${t("nopay")}</td></tr>`);
+    fill(
+      "helperRows",
+      `<tr><td colspan="4" class="empty">${t("nopay")}</td></tr>`,
+    );
     return;
   }
-  fill("helperRows", data.wagePayments.map((payment) => `
+  fill(
+    "helperRows",
+    data.wagePayments
+      .map(
+        (payment) => `
     <tr>
       <td>${payment.date}</td>
       <td><div class="who"><div class="mini">${initials(payment.helper)}</div>${clean(tr(payment.helper))}</div></td>
       <td><b>${money(payment.amount)}</b></td>
       <td>${clean(tr(payment.note)) || "—"}</td>
-    </tr>`).join(""));
+    </tr>`,
+      )
+      .join(""),
+  );
 }
 
 function setupRequests() {
@@ -1484,8 +1871,15 @@ function setupRequests() {
     event.preventDefault();
     if (!checkForm(event.target)) return;
     const factor = $("requestType").value === "loan" ? 4 : 1;
-    const waiting = data.requests.filter((item) => item.email === currentEmail() && item.status === "pending").reduce((sum, item) => sum + item.amount, 0);
-    const most = Math.max(0, Math.floor(data.salary * factor - (data.debt || 0) - waiting));
+    const waiting = data.requests
+      .filter(
+        (item) => item.email === currentEmail() && item.status === "pending",
+      )
+      .reduce((sum, item) => sum + item.amount, 0);
+    const most = Math.max(
+      0,
+      Math.floor(data.salary * factor - (data.debt || 0) - waiting),
+    );
     if (Number($("requestAmount").value) > most) {
       showFieldError($("requestAmount"), t("limit", { m: number(most) }));
       return;
@@ -1507,7 +1901,9 @@ function setupRequests() {
 }
 
 function showRequests() {
-  const mine = data.requests.filter((request) => request.email === currentEmail());
+  const mine = data.requests.filter(
+    (request) => request.email === currentEmail(),
+  );
   let note = $("owedNote");
   if (!note) {
     note = document.createElement("p");
@@ -1517,22 +1913,38 @@ function showRequests() {
   }
   note.textContent = data.debt > 0 ? t("owed", { m: number(data.debt) }) : "";
   if (mine.length === 0) {
-    fill("requestRows", `<tr><td colspan="4" class="empty">${t("noreq")}</td></tr>`);
+    fill(
+      "requestRows",
+      `<tr><td colspan="4" class="empty">${t("noreq")}</td></tr>`,
+    );
     return;
   }
-  fill("requestRows", mine.map((request) => `
+  fill(
+    "requestRows",
+    mine
+      .map(
+        (request) => `
     <tr>
       <td>${request.date}</td>
       <td>${t(request.type)}</td>
       <td><b>${money(request.amount)}</b></td>
       <td>${tagHtml(request.status)}</td>
-    </tr>`).join(""));
+    </tr>`,
+      )
+      .join(""),
+  );
 }
 
 function showWorkers() {
-  fill("workerRows", workers.map((worker, index) => {
-    const pending = data.requests.filter((request) => request.email === worker.email && request.status === "pending").length;
-    return `
+  fill(
+    "workerRows",
+    workers
+      .map((worker, index) => {
+        const pending = data.requests.filter(
+          (request) =>
+            request.email === worker.email && request.status === "pending",
+        ).length;
+        return `
       <tr>
         <td><div class="who">${avatarHtml(worker.name)}${clean(tr(worker.name))}</div></td>
         <td>${worker.job()}</td>
@@ -1541,7 +1953,9 @@ function showWorkers() {
         <td>${pending}</td>
         <td><a class="btn-o" href="lender-worker.html?w=${index}">${t("open")}</a></td>
       </tr>`;
-  }).join(""));
+      })
+      .join(""),
+  );
 }
 
 function currentWorker() {
@@ -1554,47 +1968,79 @@ function showWorker() {
   const weeks = worker.weeks();
   const score = stabilityScore(weeks);
 
-  fill("workerTitle", `${avatarHtml(worker.name)} ${clean(tr(worker.name))} · ${worker.job()} <small class="hint ms-auto mb-0">${t("funds", { m: number(lenderFunds()) })}</small>`);
+  fill(
+    "workerTitle",
+    `${avatarHtml(worker.name)} ${clean(tr(worker.name))} · ${worker.job()} <small class="hint ms-auto mb-0">${t("funds", { m: number(lenderFunds()) })}</small>`,
+  );
 
   const circumference = 2 * Math.PI * 70;
   const shown = score === null ? 0 : score;
   const color = shown >= 70 ? "#10b981" : shown >= 45 ? "#e3a21a" : "#cf4b36";
-  fill("scoreRing", `
+  fill(
+    "scoreRing",
+    `
     <svg width="170" height="170">
       <circle cx="85" cy="85" r="70" fill="none" stroke="${cssColor("--line")}" stroke-width="16"/>
       <circle cx="85" cy="85" r="70" fill="none" stroke="${color}" stroke-width="16" stroke-linecap="round"
               stroke-dasharray="${(circumference * shown) / 100} ${circumference}"/>
     </svg>
-    <b ${score === null ? 'style="font-size:1.1rem;text-align:center;padding:1rem"' : ""}>${scoreText(score)}</b>`);
+    <b ${score === null ? 'style="font-size:1.1rem;text-align:center;padding:1rem"' : ""}>${scoreText(score)}</b>`,
+  );
 
-  const requests = data.requests.filter((request) => request.email === worker.email);
-  fill("requestList", requests.length
-    ? requests.map((request) => `
+  const requests = data.requests.filter(
+    (request) => request.email === worker.email,
+  );
+  fill(
+    "requestList",
+    requests.length
+      ? requests
+          .map(
+            (request) => `
         <div class="line-row">
           <div><b>${t(request.type)} · ${money(request.amount)}</b><div class="hint mb-0">${request.date}</div></div>
-          ${request.status === "pending"
-            ? `<div class="d-flex gap-2">
+          ${
+            request.status === "pending"
+              ? `<div class="d-flex gap-2">
                  <button class="btn-m" onclick="decideRequest(${request.id}, 'approved')">${t("approve")}</button>
                  <button class="btn-d" onclick="decideRequest(${request.id}, 'rejected')">${t("reject")}</button>
                </div>`
-            : tagHtml(request.status)}
-        </div>`).join("")
-    : `<div class="empty">${t("noreq")}</div>`);
+              : tagHtml(request.status)
+          }
+        </div>`,
+          )
+          .join("")
+      : `<div class="empty">${t("noreq")}</div>`,
+  );
 
   drawChart("workerChart", {
     type: "bar",
-    data: { labels: weekLabels(weeks.length), datasets: [{ data: weeks, backgroundColor: "#8b5cf6", borderRadius: 6 }] },
-    options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: axisStyle(), x: axisStyleNoGrid() } },
+    data: {
+      labels: weekLabels(weeks.length),
+      datasets: [{ data: weeks, backgroundColor: "#8b5cf6", borderRadius: 6 }],
+    },
+    options: {
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { y: axisStyle(), x: axisStyleNoGrid() },
+    },
   });
 
-  fill("weekRows", weeks.length
-    ? weeks.map((value, index) => `
-        <tr><td>${t("week_n")} ${index + 1}</td><td><b>${money(value)}</b></td></tr>`).join("")
-    : `<tr><td colspan="2" class="empty">${t("no_data")}</td></tr>`);
+  fill(
+    "weekRows",
+    weeks.length
+      ? weeks
+          .map(
+            (value, index) => `
+        <tr><td>${t("week_n")} ${index + 1}</td><td><b>${money(value)}</b></td></tr>`,
+          )
+          .join("")
+      : `<tr><td colspan="2" class="empty">${t("no_data")}</td></tr>`,
+  );
 }
 
 function lenderFunds() {
-  if (store.funds[currentEmail()] === undefined) store.funds[currentEmail()] = 10000;
+  if (store.funds[currentEmail()] === undefined)
+    store.funds[currentEmail()] = 10000;
   return store.funds[currentEmail()];
 }
 
@@ -1619,7 +2065,11 @@ function decideRequest(id, decision) {
   }
   saveData();
   showWorker();
-  showToast(decision === "approved" ? t("credited", { m: number(request.amount) }) : t("rejected"));
+  showToast(
+    decision === "approved"
+      ? t("credited", { m: number(request.amount) })
+      : t("rejected"),
+  );
 }
 
 function setupUsers() {
@@ -1640,9 +2090,24 @@ function setupUsers() {
       return;
     }
     const others = savedAccounts().filter((item) => item.email !== email);
-    localStorage.setItem("ballin_accounts", JSON.stringify(others.concat({ email, password: $("userPassword").value, role: $("userRole").value })));
-    if ($("userRole").value === "worker") store.members[email] = createEmptyWorker();
-    data.users.push({ id: Date.now(), name: $("userName").value.trim(), email, role: $("userRole").value });
+    localStorage.setItem(
+      "ballin_accounts",
+      JSON.stringify(
+        others.concat({
+          email,
+          password: $("userPassword").value,
+          role: $("userRole").value,
+        }),
+      ),
+    );
+    if ($("userRole").value === "worker")
+      store.members[email] = createEmptyWorker();
+    data.users.push({
+      id: Date.now(),
+      name: $("userName").value.trim(),
+      email,
+      role: $("userRole").value,
+    });
     saveData();
     $("userForm").reset();
     showUsers();
@@ -1651,7 +2116,11 @@ function setupUsers() {
 }
 
 function showUsers() {
-  fill("userRows", data.users.map((user) => `
+  fill(
+    "userRows",
+    data.users
+      .map(
+        (user) => `
     <tr>
       <td><div class="who"><div class="mini">${initials(user.name)}</div>${clean(tr(user.name))}</div></td>
       <td>${clean(user.email)}</td>
@@ -1661,7 +2130,10 @@ function showUsers() {
         </select>
       </td>
       <td><button class="btn-d" onclick="deleteUser(${user.id})">${t("del")}</button></td>
-    </tr>`).join(""));
+    </tr>`,
+      )
+      .join(""),
+  );
 }
 
 const MAIN_ADMIN = "admin@ballin.app";
@@ -1705,7 +2177,10 @@ function deleteUser(id) {
     const gone = data.users.find((user) => user.id === id).email;
     delete store.members[gone];
     data.requests = data.requests.filter((request) => request.email !== gone);
-    localStorage.setItem("ballin_accounts", JSON.stringify(savedAccounts().filter((item) => item.email !== gone)));
+    localStorage.setItem(
+      "ballin_accounts",
+      JSON.stringify(savedAccounts().filter((item) => item.email !== gone)),
+    );
     data.users = data.users.filter((user) => user.id !== id);
     saveData();
     showUsers();
@@ -1721,7 +2196,11 @@ const demoAccounts = [
   { email: "esraa@ballin.app", role: "admin", password: "demo1234" },
   { email: "razan@ballin.app", role: "admin", password: "demo1234" },
 ];
-const homePage = { worker: "worker-dashboard.html", lender: "lender-workers.html", admin: "admin-users.html" };
+const homePage = {
+  worker: "worker-dashboard.html",
+  lender: "lender-workers.html",
+  admin: "admin-users.html",
+};
 
 function savedAccounts() {
   try {
@@ -1733,7 +2212,9 @@ function savedAccounts() {
 
 function allAccounts() {
   const saved = savedAccounts();
-  return demoAccounts.filter((demo) => !saved.some((item) => item.email === demo.email)).concat(saved);
+  return demoAccounts
+    .filter((demo) => !saved.some((item) => item.email === demo.email))
+    .concat(saved);
 }
 
 function roleOf(email) {
@@ -1743,7 +2224,12 @@ function roleOf(email) {
 
 function checkAccess() {
   const role = document.body.dataset.role;
-  if (role && (role === "any" ? !roleOf(localStorage.getItem("ballin_user")) : roleOf(localStorage.getItem("ballin_user")) !== role)) {
+  if (
+    role &&
+    (role === "any"
+      ? !roleOf(localStorage.getItem("ballin_user"))
+      : roleOf(localStorage.getItem("ballin_user")) !== role)
+  ) {
     location.replace("login.html");
   }
 }
@@ -1782,7 +2268,11 @@ function setupProfile() {
   if (!user) return;
   $("roleName").dataset.i = user.role;
   $("homeLink").href = homePage[user.role];
-  $("homeLink").querySelector("span").dataset.i = { worker: "dashboard", lender: "workers", admin: "users" }[user.role];
+  $("homeLink").querySelector("span").dataset.i = {
+    worker: "dashboard",
+    lender: "workers",
+    admin: "users",
+  }[user.role];
   $("pRole").dataset.i = user.role;
   $("pEmail").textContent = email;
   const showCard = () => {
@@ -1803,10 +2293,15 @@ function setupProfile() {
     const next = $("newPassword").value;
     const account = allAccounts().find((item) => item.email === email);
     if (next) {
-      if (next.length < 8) return showFieldError($("newPassword"), t("e_pw"), "e_pw");
-      if (!account || account.password !== $("oldPassword").value) return showFieldError($("oldPassword"), t("pw_bad"), "pw_bad");
+      if (next.length < 8)
+        return showFieldError($("newPassword"), t("e_pw"), "e_pw");
+      if (!account || account.password !== $("oldPassword").value)
+        return showFieldError($("oldPassword"), t("pw_bad"), "pw_bad");
       const others = savedAccounts().filter((item) => item.email !== email);
-      localStorage.setItem("ballin_accounts", JSON.stringify(others.concat({ ...account, password: next })));
+      localStorage.setItem(
+        "ballin_accounts",
+        JSON.stringify(others.concat({ ...account, password: next })),
+      );
     }
     user.name = $("userName").value.trim() || user.name;
     user.job = $("userJob").value.trim();
@@ -1848,7 +2343,9 @@ function setupMenu() {
   button.dataset.title = "menu";
   button.onclick = () => nav.classList.toggle("open");
   $("langButton").before(button);
-  nav.querySelectorAll(".lk").forEach((link) => (link.onclick = () => nav.classList.remove("open")));
+  nav
+    .querySelectorAll(".lk")
+    .forEach((link) => (link.onclick = () => nav.classList.remove("open")));
 }
 
 function isEmail(text) {
@@ -1865,36 +2362,38 @@ function setupPasswordToggle() {
     button.onclick = () => {
       const input = button.previousElementSibling;
       input.type = input.type === "password" ? "text" : "password";
-      button.firstElementChild.className = "bi " + (input.type === "password" ? "bi-eye" : "bi-eye-slash");
+      button.firstElementChild.className =
+        "bi " + (input.type === "password" ? "bi-eye" : "bi-eye-slash");
     };
   });
 }
 
 function setupLogin() {
   setupPasswordToggle();
-  $("loginForm").onsubmit = (event) => {
-    event.preventDefault();
-    const email = $("email").value.trim().toLowerCase();
-    const password = $("password").value;
+
+  const loginForm = $("#loginForm");
+
+  if (!loginForm) return;
+
+  loginForm.onsubmit = (event) => {
+    const email = $("#email").value.trim().toLowerCase();
+    const password = $("#password").value;
 
     setError("Email", isEmail(email) ? "" : "e_email");
     setError("Password", password.length >= 8 ? "" : "e_pw");
     setError("Form", "");
-    if (!isEmail(email) || password.length < 8) return;
 
-    const account = allAccounts().find((item) => item.email === email && item.password === password);
-    if (!account || !roleOf(account.email)) {
-      setError("Form", "e_bad");
+    if (!isEmail(email) || password.length < 8) {
+      event.preventDefault();
       return;
     }
-    localStorage.setItem("ballin_user", account.email);
-    location.href = homePage[roleOf(account.email)];
   };
 }
 
 function setupRegister() {
   setupPasswordToggle();
-  if (new URLSearchParams(location.search).get("role") === "lender") $("role").value = "lender";
+  if (new URLSearchParams(location.search).get("role") === "lender")
+    $("role").value = "lender";
   $("registerForm").onsubmit = (event) => {
     event.preventDefault();
     const name = $("name").value.trim();
@@ -1911,7 +2410,8 @@ function setupRegister() {
     accounts.push({ name, email, password, role: $("role").value });
     localStorage.setItem("ballin_accounts", JSON.stringify(accounts));
     store.users.push({ id: Date.now(), name, email, role: $("role").value });
-    if ($("role").value === "worker") store.members[email] = createEmptyWorker();
+    if ($("role").value === "worker")
+      store.members[email] = createEmptyWorker();
     writeStore();
     localStorage.setItem("ballin_user", email);
     location.href = homePage[$("role").value];
@@ -1948,13 +2448,13 @@ function setupForgot() {
 }
 
 const pages = {
-  "home": { show: showHome },
-  "about": {},
-  "privacy": {},
-  "contact": { setup: setupContact },
-  "forgot": { setup: setupForgot },
-  "login": { setup: setupLogin },
-  "register": { setup: setupRegister },
+  home: { show: showHome },
+  about: {},
+  privacy: {},
+  contact: { setup: setupContact },
+  forgot: { setup: setupForgot },
+  login: { setup: setupLogin },
+  register: { setup: setupRegister },
   "worker-dashboard": { setup: setupDashboard, show: showDashboard },
   "worker-earnings": { setup: setupEarnings, show: showEarnings },
   "worker-boxes": { setup: setupBoxes, show: showBoxes },
@@ -1964,7 +2464,7 @@ const pages = {
   "lender-workers": { show: showWorkers },
   "lender-worker": { show: showWorker },
   "admin-users": { setup: setupUsers, show: showUsers },
-  "profile": { setup: setupProfile },
+  profile: { setup: setupProfile },
 };
 const pageName = document.body.dataset.page;
 
@@ -1987,8 +2487,8 @@ document.addEventListener("input", (event) => {
 document.querySelectorAll('.side .brand, [data-i="logout"]').forEach((link) => {
   link.onclick = askLogout;
 });
-checkAccess();
-window.addEventListener("pageshow", checkAccess);
+//checkAccess();
+//window.addEventListener("pageshow", checkAccess);
 setupSearch();
 setupMenu();
 if (pages[pageName].setup) pages[pageName].setup();
