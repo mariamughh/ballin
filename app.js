@@ -1089,34 +1089,6 @@ function saveData() {
   writeStore();
 }
 
-function creditBox(box, amount, source, account = data) {
-  account.balances[box] =
-    Math.round((account.balances[box] + amount) * 100) / 100;
-  account.transactions.unshift({
-    date: today(),
-    box,
-    amount,
-    direction: "in",
-    source,
-  });
-  return { ok: true };
-}
-
-function debitBox(box, amount, source) {
-  if (data.balances[box] < amount) {
-    return { ok: false, missing: amount - data.balances[box] };
-  }
-  data.balances[box] = Math.round((data.balances[box] - amount) * 100) / 100;
-  data.transactions.unshift({
-    date: today(),
-    box,
-    amount,
-    direction: "out",
-    source,
-  });
-  return { ok: true };
-}
-
 function splitEarning(amount) {
   const parts = {};
   let others = 0;
@@ -1438,6 +1410,8 @@ function tr(value) {
 }
 
 function setupDashboard() {
+  if (!hasRole("worker")) return;
+
   $("runSalary").onclick = runWeeklySalary;
 
   loadDashboardData();
@@ -1615,36 +1589,56 @@ function drawDashboardCharts() {
   });
 }
 
-function runWeeklySalary() {
-  const monday = mondayOf(today());
-  if (data.salary === 0) {
+async function runWeeklySalary() {
+  // Without any earnings, PHP would save a salary of 0 for this week.
+  if (data.totalIncome === 0) {
     showToast(t("no_salary"), true);
     return;
   }
-  const again = data.lastSalaryWeek === monday;
-  const done = again ? data.salaryMoved || 0 : 0;
-  const gap =
-    (data.weeklyEarnings[7] * data.percentages.spending) / 100 - data.salary;
-  const diff = Math.round((gap - done) * 100) / 100;
-  const from = diff > 0 ? "spending" : "savings";
-  const moved = Math.min(Math.abs(diff), data.balances[from]);
 
-  if (moved === 0) {
-    showToast(t(again ? "ran" : "ran_eq"), again);
-  } else {
-    debitBox(from, moved, "salary");
-    creditBox(diff > 0 ? "savings" : "spending", moved, "salary");
-    showToast(t(diff > 0 ? "ran_up" : "ran_dn", { m: number(moved) }));
+  $("runSalary").disabled = true;
+  let result = null;
+  try {
+    const reply = await postData("backend/worker/run_weekly_salary.php", {
+      week_start: mondayOf(today()),
+    });
+    result = JSON.parse(reply).data;
+  } catch (error) {
+    console.error("Weekly salary error:", error);
   }
 
-  data.salaryMoved = done + Math.sign(diff) * moved;
-  data.lastSalaryWeek = monday;
-  saveData();
-  showDashboard();
+  // Show what the database holds now, whether the salary was saved or not.
+  await loadDashboardData();
+  $("runSalary").disabled = false;
+
+  if (!result) {
+    // A salary for this week means it was already run.
+    showToast(t(data.salary > 0 ? "ran" : "oops"), true);
+  } else if (result.moved_to_savings > 0) {
+    showToast(t("ran_up", { m: number(result.moved_to_savings) }));
+  } else if (result.taken_from_savings > 0 || data.balances.savings === 0) {
+    showToast(t("ran_dn", { m: number(result.taken_from_savings) }));
+  } else {
+    showToast(t("ran_eq"));
+  }
 }
 
+async function loadEarnings() {
+  const backend = await loadData("backend/worker/dashboard_data.php");
+  data.earnings = backend.latest_earnings.map((earning) => ({
+    date: earning.earned_on,
+    amount: Number(earning.amount),
+    note: earning.note,
+  }));
+  data.percentages = backend.box_percentages;
+  showEarnings();
+}
 
 function setupEarnings() {
+  if (!hasRole("worker")) return;
+
+  loadEarnings().catch(loadFailed);
+
   $("date").value = today();
   $("date").max = today();
 
@@ -1750,6 +1744,8 @@ function showEarnings() {
 
 
 function setupBoxes() {
+  if (!hasRole("worker")) return;
+
   BOXES.forEach((box) => {
     $("pct-" + box).oninput = () => {
       clearFieldErrors($("settingsForm"));
@@ -2104,9 +2100,13 @@ async function postData(path, fields) {
     body: new URLSearchParams({ ...fields, csrf_token: csrfToken }),
   });
   // An expired login is redirected to the login page, which also answers "ok".
+  const text = await response.text();
   if (!response.ok || response.redirected) {
-    throw new Error(await response.text());
+    const error = new Error(text);
+    error.status = response.status;
+    throw error;
   }
+  return text;
 }
 
 async function loadRequests() {
@@ -2684,27 +2684,34 @@ function setupRegister() {
   setupPasswordToggle();
   if (new URLSearchParams(location.search).get("role") === "lender")
     $("role").value = "lender";
-  $("registerForm").onsubmit = (event) => {
+  $("registerForm").onsubmit = async (event) => {
     event.preventDefault();
     const name = $("name").value.trim();
     const email = $("email").value.trim().toLowerCase();
     const password = $("password").value;
-    const emailUsed = store.users.some((user) => user.email === email);
+    const role = $("role").value;
 
     setError("Name", name ? "" : "e_name");
-    setError("Email", !isEmail(email) ? "e_email" : emailUsed ? "e_used" : "");
+    setError("Email", isEmail(email) ? "" : "e_email");
     setError("Password", password.length >= 8 ? "" : "e_pw");
-    if (!name || !isEmail(email) || emailUsed || password.length < 8) return;
+    if (!name || !isEmail(email) || password.length < 8) return;
 
-    const accounts = savedAccounts().filter((item) => item.email !== email);
-    accounts.push({ name, email, password, role: $("role").value });
-    localStorage.setItem("ballin_accounts", JSON.stringify(accounts));
-    store.users.push({ id: Date.now(), name, email, role: $("role").value });
-    if ($("role").value === "worker")
-      store.members[email] = createEmptyWorker();
-    writeStore();
-    localStorage.setItem("ballin_user", email);
-    location.href = homePage[$("role").value];
+    const button = event.target.querySelector("button.btn-m");
+    button.disabled = true;
+    try {
+      await postData("backend/auth/register.php", {
+        name,
+        email,
+        password,
+        role,
+      });
+      location.href = homePage[role];
+    } catch (error) {
+      console.error("Registration error:", error);
+      if (error.status === 409) setError("Email", "e_used");
+      else showToast(t("oops"), true);
+      button.disabled = false;
+    }
   };
 }
 
@@ -2766,6 +2773,17 @@ function render() {
   document.title = heading ? "Ballin | " + heading.textContent : "Ballin";
 }
 
+// Accounts made with the register page are only in the database, so the pages
+// need their name and role here, and must not show the sample worker's data.
+function useSessionAccount() {
+  const { name, email, role } = sessionUser;
+  if (!store.users.some((user) => user.email === email)) {
+    store.users.push({ id: Number(sessionUser.id), name, email, role });
+    writeStore();
+  }
+  Object.assign(data, store.members[email] || createEmptyWorker());
+}
+
 async function initApp() {
   try {
     const response = await fetch("backend/auth/session-bridge.php", {
@@ -2774,9 +2792,10 @@ async function initApp() {
 
     const data = await response.json();
 
+    csrfToken = data.csrf_token || "";
     if (data.success && data.user) {
       sessionUser = data.user;
-      csrfToken = data.csrf_token;
+      useSessionAccount();
     }
   } catch (error) {
     console.error("Session loading failed:", error);

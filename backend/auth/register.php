@@ -1,4 +1,3 @@
-
 <?php
 
 require_once __DIR__ . '/../includes/db.php';
@@ -20,18 +19,23 @@ $role = $_POST['role'] ?? '';
 
 // Validate inputs
 if ($name === '' || strlen($name) > 100) {
+    http_response_code(400);
     exit("Invalid name.");
 }
 
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+// The email column holds at most 150 characters.
+if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 150) {
+    http_response_code(400);
     exit("Invalid email address.");
 }
 
 if (strlen($password) < 8) {
+    http_response_code(400);
     exit("Password must be at least 8 characters.");
 }
 
 if (!in_array($role, ['worker', 'lender'], true)) {
+    http_response_code(400);
     exit("Invalid role.");
 }
 
@@ -45,6 +49,7 @@ try {
     $stmt->execute([$email]);
 
     if ($stmt->fetch()) {
+        http_response_code(409);
         exit("Email already registered.");
     }
 
@@ -106,6 +111,13 @@ try {
     // Save everything
     $pdo->commit();
 
+    // Log the new user in, the same way as login.php
+    session_regenerate_id(true);
+    $_SESSION['user_id'] = $worker_id;
+    $_SESSION['name'] = $name;
+    $_SESSION['role'] = $role;
+    $_SESSION['email'] = $email;
+
     echo "Registration successful!";
 
 } catch (PDOException $e) {
@@ -115,10 +127,12 @@ try {
     }
 
     if ($e->getCode() === '23000') {
+        http_response_code(409);
         exit("Email already registered.");
     }
 
     error_log($e->getMessage());
+    http_response_code(500);
     exit("Registration failed. Please try again.");
 
 }

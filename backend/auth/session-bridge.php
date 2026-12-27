@@ -9,7 +9,8 @@ if (empty($_SESSION['user_id'])) {
 
     echo json_encode([
         'success' => false,
-        'message' => 'Not logged in'
+        'message' => 'Not logged in',
+        'csrf_token' => csrf_token() // The register form needs it before login.
     ]);
 
     exit;
