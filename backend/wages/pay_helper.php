@@ -39,6 +39,7 @@ if (!$result['ok']) {
             . $result['missing'] . " EGP.";
     }
 
+    http_response_code(400);
     exit(htmlspecialchars($message));
 }
 

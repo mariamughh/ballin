@@ -1883,25 +1883,64 @@ function showBoxes() {
   );
 }
 
+// The page stays empty until the database answers, so no sample data shows.
+let boxPageLoaded = false;
+
+async function loadBalances() {
+  const backend = await loadData("backend/worker/dashboard_data.php");
+  data.balances = backend.box_balances;
+}
+
+async function loadBills() {
+  const [bills] = await Promise.all([
+    loadData("backend/bills/bills_data.php"),
+    loadBalances(),
+  ]);
+  data.bills = bills.map((bill) => ({
+    id: Number(bill.id),
+    name: bill.name,
+    amount: Number(bill.amount),
+    due: bill.due_date,
+    paid: bill.status === "paid",
+  }));
+  boxPageLoaded = true;
+  showBills();
+}
+
+function loadFailed(error) {
+  console.error("Loading error:", error);
+  showToast(t("oops"), true);
+}
+
 function setupBills() {
-  $("billForm").onsubmit = (event) => {
+  if (!hasRole("worker")) return;
+
+  $("billForm").onsubmit = async (event) => {
     event.preventDefault();
     if (!checkForm(event.target)) return;
-    data.bills.push({
-      id: Date.now(),
-      name: $("billName").value.trim(),
-      amount: Number($("billAmount").value),
-      due: $("billDue").value,
-      paid: false,
-    });
-    saveData();
+
+    try {
+      await postData("backend/bills/add_bill.php", {
+        name: $("billName").value.trim(),
+        amount: $("billAmount").value,
+        due_date: $("billDue").value,
+      });
+    } catch (error) {
+      console.error("Bill saving error:", error);
+      showToast(t("oops"), true);
+      return;
+    }
+
     $("billForm").reset();
-    showBills();
     showToast(t("bill_ok"));
+    await loadBills().catch(loadFailed);
   };
+
+  loadBills().catch(loadFailed);
 }
 
 function showBills() {
+  if (!boxPageLoaded) return;
   fill("billBanner", billBannerHtml());
   $("billsBalance").textContent = money(data.balances.bills);
 
@@ -1929,46 +1968,88 @@ function showBills() {
   );
 }
 
-function payBill(id) {
+async function payBill(id) {
   const bill = data.bills.find((item) => item.id === id);
-  const result = debitBox("bills", bill.amount, "bill");
-  if (!result.ok) {
-    showToast(t("short", { m: number(result.missing) }), true);
-    return;
+  document
+    .querySelectorAll("#billRows button")
+    .forEach((button) => (button.disabled = true));
+
+  let paid = false;
+  try {
+    await postData("backend/bills/pay_bill.php", { bill_id: id });
+    paid = true;
+  } catch (error) {
+    console.error("Bill payment error:", error);
   }
-  bill.paid = true;
-  saveData();
-  showBills();
-  showToast(t("paid") + " · " + bill.name);
+
+  // Show what the database holds now, whether the payment was saved or not.
+  try {
+    await loadBills();
+  } catch (error) {
+    console.error("Loading error:", error);
+    showBills();
+  }
+
+  const missing = bill.amount - data.balances.bills;
+  if (paid) showToast(t("paid") + " · " + tr(bill.name));
+  else if (missing > 0) showToast(t("short", { m: number(missing) }), true);
+  else showToast(t("oops"), true);
+}
+
+async function loadHelpers() {
+  const [payments] = await Promise.all([
+    loadData("backend/wages/wages_data.php"),
+    loadBalances(),
+  ]);
+  data.wagePayments = payments.map((payment) => ({
+    date: payment.paid_on,
+    helper: payment.helper_name,
+    amount: Number(payment.amount),
+    note: payment.note,
+  }));
+  boxPageLoaded = true;
+  showHelpers();
 }
 
 function setupHelpers() {
-  $("helperForm").onsubmit = (event) => {
+  if (!hasRole("worker")) return;
+
+  $("helperForm").onsubmit = async (event) => {
     event.preventDefault();
     if (!checkForm(event.target)) return;
     const amount = Number($("helperAmount").value);
-    const result = debitBox("wages", amount, "wage");
-    if (!result.ok) {
-      showFieldError(
-        $("helperAmount"),
-        t("w_short", { m: number(result.missing) }),
-      );
+
+    try {
+      await postData("backend/wages/pay_helper.php", {
+        helper_name: $("helperName").value.trim(),
+        amount,
+        note: $("helperNote").value.trim(),
+      });
+    } catch (error) {
+      console.error("Helper payment error:", error);
+      await loadHelpers().catch(loadFailed);
+      const missing = amount - data.balances.wages;
+      if (missing > 0) {
+        showFieldError(
+          $("helperAmount"),
+          t("w_short", { m: number(missing) }),
+        );
+      } else {
+        showToast(t("oops"), true);
+      }
       return;
     }
-    data.wagePayments.unshift({
-      date: today(),
-      helper: $("helperName").value.trim(),
-      amount,
-      note: $("helperNote").value,
-    });
-    saveData();
+
     $("helperForm").reset();
-    showHelpers();
     showToast(t("hp_ok"));
+    await loadHelpers().catch(loadFailed);
   };
+
+  loadHelpers().catch(loadFailed);
 }
 
 function showHelpers() {
+  if (!boxPageLoaded) return;
   $("wagesBalance").textContent = money(data.balances.wages);
 
   if (data.wagePayments.length === 0) {
@@ -1985,7 +2066,7 @@ function showHelpers() {
         (payment) => `
     <tr>
       <td>${payment.date}</td>
-      <td><div class="who"><div class="mini">${initials(payment.helper)}</div>${clean(tr(payment.helper))}</div></td>
+      <td><div class="who">${avatarHtml(payment.helper)}${clean(tr(payment.helper))}</div></td>
       <td><b>${money(payment.amount)}</b></td>
       <td>${clean(tr(payment.note)) || "—"}</td>
     </tr>`,
@@ -2005,8 +2086,8 @@ function hasRole(role) {
   return false;
 }
 
-async function loadPerson4(path) {
-  const response = await fetch(PERSON4_API + path, {
+async function loadData(path) {
+  const response = await fetch(path, {
     credentials: "same-origin",
   });
   const result = await response.json();
@@ -2016,8 +2097,8 @@ async function loadPerson4(path) {
   return result.data;
 }
 
-async function postPerson4(path, fields) {
-  const response = await fetch(PERSON4_API + path, {
+async function postData(path, fields) {
+  const response = await fetch(path, {
     method: "POST",
     credentials: "same-origin",
     body: new URLSearchParams({ ...fields, csrf_token: csrfToken }),
@@ -2030,7 +2111,7 @@ async function postPerson4(path, fields) {
 
 async function loadRequests() {
   try {
-    workerRequests = await loadPerson4("requests/requests_data.php");
+    workerRequests = await loadData(PERSON4_API + "requests/requests_data.php");
     showRequests();
   } catch (error) {
     console.error("Requests loading error:", error);
@@ -2046,7 +2127,7 @@ function setupRequests() {
     if (!checkForm(event.target)) return;
 
     try {
-      await postPerson4("requests/create_request.php", {
+      await postData(PERSON4_API + "requests/create_request.php", {
         type: $("requestType").value,
         amount: $("requestAmount").value,
       });
@@ -2092,7 +2173,7 @@ function showRequests() {
 async function setupWorkers() {
   if (!hasRole("lender")) return;
   try {
-    lenderWorkers = await loadPerson4("lender/lender_data.php");
+    lenderWorkers = await loadData(PERSON4_API + "lender/lender_data.php");
     showWorkers();
   } catch (error) {
     console.error("Workers loading error:", error);
@@ -2123,7 +2204,7 @@ function showWorkers() {
 
 async function loadWorker() {
   const id = Number(new URLSearchParams(location.search).get("id"));
-  lenderWorker = await loadPerson4("lender/lender_data.php?id=" + id);
+  lenderWorker = await loadData(PERSON4_API + "lender/lender_data.php?id=" + id);
   showWorker();
 }
 
@@ -2222,7 +2303,7 @@ async function decideRequest(id, decision) {
     .forEach((button) => (button.disabled = true));
 
   try {
-    await postPerson4("lender/decide_request.php", {
+    await postData(PERSON4_API + "lender/decide_request.php", {
       request_id: id,
       decision,
     });

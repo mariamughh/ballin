@@ -16,6 +16,11 @@ function add_bill($worker_id, $name, $amount, $due_date) {
         return ['ok' => false, 'error' => 'Amount must be greater than zero.'];
     }
 
+    // The most the name and amount columns can hold.
+    if (mb_strlen($name) > 150 || $amount > 99999999.99) {
+        return ['ok' => false, 'error' => 'The name or the amount is too large.'];
+    }
+
     // Validate date
     $date = DateTime::createFromFormat('Y-m-d', $due_date);
 

@@ -18,6 +18,7 @@ csrf_check();
 $bill_id = filter_input(INPUT_POST, 'bill_id', FILTER_VALIDATE_INT);
 
 if (!$bill_id) {
+    http_response_code(400);
     exit("Invalid bill ID.");
 }
 
@@ -33,6 +34,7 @@ if (!$result['ok']) {
         $message .= " Missing amount: " . $result['missing'] . " EGP.";
     }
 
+    http_response_code(400);
     exit(htmlspecialchars($message));
 }
 

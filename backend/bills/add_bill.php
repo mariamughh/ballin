@@ -25,6 +25,7 @@ $result = add_bill(
 );
 
 if (!$result['ok']) {
+    http_response_code(400);
     exit(htmlspecialchars($result['error']));
 }
 
