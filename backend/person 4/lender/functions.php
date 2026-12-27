@@ -33,7 +33,8 @@ function get_workers_for_lender()
 /**
  * Returns everything on the lender's page for one worker, or null if there is
  * no worker with this id: id, name, earnings (newest first), weekly_totals
- * (Monday => total, the last 8 finished weeks), score and pending_requests.
+ * (Monday => total, the last 8 finished weeks), score, requests (all of them,
+ * newest first) and pending_requests (only those waiting for a decision).
  */
 function get_worker_detail($worker_id)
 {
@@ -59,6 +60,15 @@ function get_worker_detail($worker_id)
     );
     $stmt->execute([$worker_id]);
     $worker['pending_requests'] = $stmt->fetchAll();
+
+    $stmt = $pdo->prepare(
+        "SELECT id, type, amount, status, created_at
+         FROM requests
+         WHERE worker_id = ?
+         ORDER BY created_at DESC, id DESC"
+    );
+    $stmt->execute([$worker_id]);
+    $worker['requests'] = $stmt->fetchAll();
 
     return $worker;
 }

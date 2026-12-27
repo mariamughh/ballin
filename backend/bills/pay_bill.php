@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../includes/auth_check.php';
 require_once __DIR__ . '/../includes/security.php';
 require_once __DIR__ . '/functions.php';
+require_once __DIR__ . '/../worker/money_functions.php';
 
 // Only workers can pay their bills
 require_role(['worker']);

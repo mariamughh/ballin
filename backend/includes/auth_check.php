@@ -6,7 +6,7 @@ require_once __DIR__ . '/security.php';
 function require_login() {
 
     if (empty($_SESSION['user_id'])) {
-        header("Location: /IrregularIncome/auth/login.php");
+        header("Location: /ballin/login.php");
         exit;
     }
 

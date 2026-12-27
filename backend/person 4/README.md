@@ -9,7 +9,7 @@ These folders go in `backend/person 4/` in the team repo, where the team already
 | `insurance/insurance.php` | `record_insurance_payment()`, called by Person 2's `split_earning()` |
 | `lender/stability_score.php` | `calculate_stability_score()` and the weekly totals behind it |
 | `lender/functions.php` | `get_workers_for_lender()`, `get_worker_detail()`, `decide_request()` |
-| `lender/workers.php`, `lender/worker.php` | Plain lender pages, until Person 3's design is connected |
+| `lender/workers.php`, `lender/worker.php` | Plain lender pages, a backup now that the designed `lender-workers.html` and `lender-worker.html` are connected |
 | `lender/decide_request.php` | Handles the Approve and Reject buttons |
 | `requests/functions.php` | `create_request()`, `get_requests_for_worker()` |
 | `requests/requests_data.php`, `lender/lender_data.php` | The same data as JSON, for Person 3's `fetch()` calls |

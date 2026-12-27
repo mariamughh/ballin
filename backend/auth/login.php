@@ -57,7 +57,7 @@ try {
             break;
 
         case 'lender':
-            header("Location: ../lender/workers.php");
+            header("Location: ../../lender-workers.html");
             break;
 
         case 'admin':

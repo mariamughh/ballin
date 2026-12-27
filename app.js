@@ -1067,7 +1067,6 @@ if (!store.historyFixed) {
   });
   store.historyFixed = true;
 }
-store.funds = store.funds || {};
 writeStore();
 
 let data = Object.assign(
@@ -1089,29 +1088,6 @@ function saveData() {
   store.users = data.users;
   writeStore();
 }
-
-const jobs = {
-  "ahmed@ballin.app": "job_taxi",
-  "hassan@ballin.app": "job_carp",
-};
-function jobText(email) {
-  const user = store.users.find((item) => item.email === email);
-  if (user && user.job) return user.job;
-  return jobs[email] ? t(jobs[email]) : "—";
-}
-const workers = store.users
-  .filter((user) => user.role === "worker")
-  .map((user) => {
-    const member = store.members[user.email] || createEmptyWorker();
-    return {
-      name: user.name,
-      email: user.email,
-      job: () => clean(jobText(user.email)),
-      lastEarning: () =>
-        member.earnings.length ? member.earnings[0].date : "—",
-      weeks: () => fullWeeks(member.weeklyEarnings),
-    };
-  });
 
 function creditBox(box, amount, source, account = data) {
   account.balances[box] =
@@ -2018,53 +1994,79 @@ function showHelpers() {
   );
 }
 
+const PERSON4_API = "backend/person%204/";
+let workerRequests = null;
+let lenderWorkers = null;
+let lenderWorker = null;
+
+function hasRole(role) {
+  if (sessionUser?.role === role) return true;
+  location.replace("login.php");
+  return false;
+}
+
+async function loadPerson4(path) {
+  const response = await fetch(PERSON4_API + path, {
+    credentials: "same-origin",
+  });
+  const result = await response.json();
+  if (!result.success) {
+    throw new Error(result.message || "Could not load the data.");
+  }
+  return result.data;
+}
+
+async function postPerson4(path, fields) {
+  const response = await fetch(PERSON4_API + path, {
+    method: "POST",
+    credentials: "same-origin",
+    body: new URLSearchParams({ ...fields, csrf_token: csrfToken }),
+  });
+  // An expired login is redirected to the login page, which also answers "ok".
+  if (!response.ok || response.redirected) {
+    throw new Error(await response.text());
+  }
+}
+
+async function loadRequests() {
+  try {
+    workerRequests = await loadPerson4("requests/requests_data.php");
+    showRequests();
+  } catch (error) {
+    console.error("Requests loading error:", error);
+    showToast(t("oops"), true);
+  }
+}
+
 function setupRequests() {
-  $("requestForm").onsubmit = (event) => {
+  if (!hasRole("worker")) return;
+
+  $("requestForm").onsubmit = async (event) => {
     event.preventDefault();
     if (!checkForm(event.target)) return;
-    const factor = $("requestType").value === "loan" ? 4 : 1;
-    const waiting = data.requests
-      .filter(
-        (item) => item.email === currentEmail() && item.status === "pending",
-      )
-      .reduce((sum, item) => sum + item.amount, 0);
-    const most = Math.max(
-      0,
-      Math.floor(data.salary * factor - (data.debt || 0) - waiting),
-    );
-    if (Number($("requestAmount").value) > most) {
-      showFieldError($("requestAmount"), t("limit", { m: number(most) }));
+
+    try {
+      await postPerson4("requests/create_request.php", {
+        type: $("requestType").value,
+        amount: $("requestAmount").value,
+      });
+    } catch (error) {
+      console.error("Request sending error:", error);
+      showToast(t("oops"), true);
       return;
     }
-    data.requests.unshift({
-      id: Date.now(),
-      worker: currentName(),
-      email: currentEmail(),
-      type: $("requestType").value,
-      amount: Number($("requestAmount").value),
-      status: "pending",
-      date: today(),
-    });
-    saveData();
+
     $("requestForm").reset();
-    showRequests();
     showToast(t("req_ok"));
+    await loadRequests();
   };
+
+  loadRequests();
 }
 
 function showRequests() {
-  const mine = data.requests.filter(
-    (request) => request.email === currentEmail(),
-  );
-  let note = $("owedNote");
-  if (!note) {
-    note = document.createElement("p");
-    note.id = "owedNote";
-    note.className = "hint";
-    $("requestRows").closest("table").before(note);
-  }
-  note.textContent = data.debt > 0 ? t("owed", { m: number(data.debt) }) : "";
-  if (mine.length === 0) {
+  if (!workerRequests) return;
+  if (workerRequests.length === 0) {
     fill(
       "requestRows",
       `<tr><td colspan="4" class="empty">${t("noreq")}</td></tr>`,
@@ -2073,11 +2075,11 @@ function showRequests() {
   }
   fill(
     "requestRows",
-    mine
+    workerRequests
       .map(
         (request) => `
     <tr>
-      <td>${request.date}</td>
+      <td>${request.created_at.slice(0, 10)}</td>
       <td>${t(request.type)}</td>
       <td><b>${money(request.amount)}</b></td>
       <td>${tagHtml(request.status)}</td>
@@ -2087,42 +2089,67 @@ function showRequests() {
   );
 }
 
+async function setupWorkers() {
+  if (!hasRole("lender")) return;
+  try {
+    lenderWorkers = await loadPerson4("lender/lender_data.php");
+    showWorkers();
+  } catch (error) {
+    console.error("Workers loading error:", error);
+    showToast(t("oops"), true);
+  }
+}
+
 function showWorkers() {
+  if (!lenderWorkers) return;
   fill(
     "workerRows",
-    workers
-      .map((worker, index) => {
-        const pending = data.requests.filter(
-          (request) =>
-            request.email === worker.email && request.status === "pending",
-        ).length;
-        return `
+    lenderWorkers.length
+      ? lenderWorkers
+          .map(
+            (worker) => `
       <tr>
         <td><div class="who">${avatarHtml(worker.name)}${clean(tr(worker.name))}</div></td>
-        <td>${worker.job()}</td>
-        <td>${worker.lastEarning()}</td>
-        <td><span class="sc">${scoreText(stabilityScore(worker.weeks()))}</span></td>
-        <td>${pending}</td>
-        <td><a class="btn-o" href="lender-worker.html?w=${index}">${t("open")}</a></td>
-      </tr>`;
-      })
-      .join(""),
+        <td>${worker.last_earning || "—"}</td>
+        <td><span class="sc">${scoreText(worker.score)}</span></td>
+        <td>${worker.pending_requests}</td>
+        <td><a class="btn-o" href="lender-worker.html?id=${worker.id}">${t("open")}</a></td>
+      </tr>`,
+          )
+          .join("")
+      : `<tr><td colspan="5" class="empty">${t("no_data")}</td></tr>`,
   );
 }
 
-function currentWorker() {
-  const index = Number(new URLSearchParams(location.search).get("w") || 0);
-  return workers[index] || workers[0];
+async function loadWorker() {
+  const id = Number(new URLSearchParams(location.search).get("id"));
+  lenderWorker = await loadPerson4("lender/lender_data.php?id=" + id);
+  showWorker();
+}
+
+async function setupWorker() {
+  if (!hasRole("lender")) return;
+  if (!new URLSearchParams(location.search).get("id")) {
+    location.replace("lender-workers.html");
+    return;
+  }
+  try {
+    await loadWorker();
+  } catch (error) {
+    console.error("Worker loading error:", error);
+    showToast(t("oops"), true);
+  }
 }
 
 function showWorker() {
-  const worker = currentWorker();
-  const weeks = worker.weeks();
-  const score = stabilityScore(weeks);
+  if (!lenderWorker) return;
+  const worker = lenderWorker;
+  const weeks = Object.values(worker.weekly_totals).map(Number);
+  const score = worker.score;
 
   fill(
     "workerTitle",
-    `${avatarHtml(worker.name)} ${clean(tr(worker.name))} · ${worker.job()} <small class="hint ms-auto mb-0">${t("funds", { m: number(lenderFunds()) })}</small>`,
+    `${avatarHtml(worker.name)} ${clean(tr(worker.name))}`,
   );
 
   const circumference = 2 * Math.PI * 70;
@@ -2139,9 +2166,7 @@ function showWorker() {
     <b ${score === null ? 'style="font-size:1.1rem;text-align:center;padding:1rem"' : ""}>${scoreText(score)}</b>`,
   );
 
-  const requests = data.requests.filter(
-    (request) => request.email === worker.email,
-  );
+  const requests = worker.requests;
   fill(
     "requestList",
     requests.length
@@ -2149,7 +2174,7 @@ function showWorker() {
           .map(
             (request) => `
         <div class="line-row">
-          <div><b>${t(request.type)} · ${money(request.amount)}</b><div class="hint mb-0">${request.date}</div></div>
+          <div><b>${t(request.type)} · ${money(request.amount)}</b><div class="hint mb-0">${request.created_at.slice(0, 10)}</div></div>
           ${
             request.status === "pending"
               ? `<div class="d-flex gap-2">
@@ -2190,38 +2215,34 @@ function showWorker() {
   );
 }
 
-function lenderFunds() {
-  if (store.funds[currentEmail()] === undefined)
-    store.funds[currentEmail()] = 10000;
-  return store.funds[currentEmail()];
-}
+async function decideRequest(id, decision) {
+  const request = lenderWorker.requests.find((item) => Number(item.id) === id);
+  document
+    .querySelectorAll("#requestList button")
+    .forEach((button) => (button.disabled = true));
 
-function decideRequest(id, decision) {
-  const request = data.requests.find((item) => item.id === id);
-  if (request.status !== "pending") return;
+  try {
+    await postPerson4("lender/decide_request.php", {
+      request_id: id,
+      decision,
+    });
+    showToast(
+      decision === "approved"
+        ? t("credited", { m: number(request.amount) })
+        : t("rejected"),
+    );
+  } catch (error) {
+    console.error("Decision error:", error);
+    showToast(t("oops"), true);
+  }
 
-  const member = store.members[request.email];
-  if (decision === "approved") {
-    if (request.amount > lenderFunds()) {
-      showToast(t("no_funds"), true);
-      return;
-    }
-    store.funds[currentEmail()] -= request.amount;
-    request.lender = currentEmail();
-    request.owed = request.amount;
-    if (member) member.debt = (member.debt || 0) + request.amount;
+  // Show what the database holds now, whether the decision was saved or not.
+  try {
+    await loadWorker();
+  } catch (error) {
+    console.error("Worker loading error:", error);
+    showWorker();
   }
-  request.status = decision;
-  if (decision === "approved" && member) {
-    creditBox("spending", request.amount, "advance", member);
-  }
-  saveData();
-  showWorker();
-  showToast(
-    decision === "approved"
-      ? t("credited", { m: number(request.amount) })
-      : t("rejected"),
-  );
 }
 
 function setupUsers() {
@@ -2382,7 +2403,7 @@ function checkAccess() {
       ? !roleOf(localStorage.getItem("ballin_user"))
       : roleOf(localStorage.getItem("ballin_user")) !== role)
   ) {
-    location.replace("login.html");
+    location.replace("login.php");
   }
 }
 
@@ -2402,15 +2423,35 @@ function popup(question, yes, no, onYes) {
   box.showModal();
 }
 
+async function endSession() {
+  const response = await fetch("backend/auth/session-bridge.php", {
+    credentials: "same-origin",
+  });
+  if (response.status === 401) return; // Already logged out.
+  const session = await response.json();
+
+  const result = await fetch("backend/auth/logout.php", {
+    method: "POST",
+    credentials: "same-origin",
+    body: new URLSearchParams({ csrf_token: session.csrf_token }),
+  });
+  if (!result.ok) throw new Error(await result.text());
+}
+
 function askLogout(event) {
   event.preventDefault();
-  popup(t("out_q"), t("out_yes"), t("out_no"), (box) => {
+  popup(t("out_q"), t("out_yes"), t("out_no"), async (box) => {
     box.oncancel = (e) => e.preventDefault();
     box.innerHTML = `<h2>${t("out_wait")}</h2>`;
-    setTimeout(() => {
+    try {
+      await endSession();
       localStorage.removeItem("ballin_user");
       location.replace("index.html");
-    }, 1200);
+    } catch (error) {
+      console.error("Logout error:", error);
+      box.close();
+      showToast(t("oops"), true);
+    }
   });
 }
 
@@ -2629,8 +2670,8 @@ const pages = {
   "worker-bills": { setup: setupBills, show: showBills },
   "worker-helpers": { setup: setupHelpers, show: showHelpers },
   "worker-requests": { setup: setupRequests, show: showRequests },
-  "lender-workers": { show: showWorkers },
-  "lender-worker": { show: showWorker },
+  "lender-workers": { setup: setupWorkers, show: showWorkers },
+  "lender-worker": { setup: setupWorker, show: showWorker },
   "admin-users": { setup: setupUsers, show: showUsers },
   profile: { setup: setupProfile },
 };
