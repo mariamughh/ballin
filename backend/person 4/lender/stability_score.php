@@ -2,17 +2,27 @@
 // Stability score functions (Person 4).
 // The score says how steady a worker's income is: 100 = the same every week.
 
+require_once __DIR__ . '/../../includes/db.php';
+
 /**
  * Returns the worker's score from 0 to 100, or null for "not enough data".
- *
- * EMPTY VERSION: it always returns null until the database is ready.
  */
 function calculate_stability_score($worker_id)
 {
-    // TODO: once includes/db.php and database/schema.sql exist, read this
-    // worker's earnings (amount and earned_on) into $earnings, then:
-    // return stability_score_from_totals(get_weekly_totals($earnings, date('Y-m-d')));
-    return null;
+    return stability_score_from_totals(get_worker_weekly_totals($worker_id));
+}
+
+/**
+ * Reads the worker's earnings and returns the weekly totals behind the score.
+ */
+function get_worker_weekly_totals($worker_id)
+{
+    global $pdo;
+
+    $stmt = $pdo->prepare("SELECT earned_on, amount FROM earnings WHERE worker_id = ?");
+    $stmt->execute([$worker_id]);
+
+    return get_weekly_totals($stmt->fetchAll(), date('Y-m-d'));
 }
 
 /**
@@ -25,6 +35,9 @@ function calculate_stability_score($worker_id)
  *
  * $earnings: a list of rows like ['earned_on' => '2026-12-01', 'amount' => 500]
  * $today:    a date like '2026-12-22'
+ *
+ * Returns the total of each week, with the Monday as the key:
+ * ['2026-12-07' => 1200, '2026-12-14' => 900]
  */
 function get_weekly_totals($earnings, $today)
 {
@@ -54,7 +67,7 @@ function get_weekly_totals($earnings, $today)
         }
     }
 
-    return array_values($totals);
+    return $totals;
 }
 
 /**
