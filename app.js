@@ -294,6 +294,7 @@ const texts = {
       "Questions or ideas? This is a prototype, so the form does not send messages yet.",
     c_msg: "Message",
     c_send: "Send message",
+    e_login: "Incorrect email or password.",
     c_ok: "Thank you. This is a prototype, so your message is not sent yet.",
     c_e_msg: "Write a message first.",
     c_mail: "Or write to us at",
@@ -625,6 +626,7 @@ const texts = {
     contact_p: "أسئلة أو أفكار؟ هذه نسخة تجريبية والنموذج لا يرسل الرسائل بعد.",
     c_msg: "الرسالة",
     c_send: "أرسل الرسالة",
+    e_login: "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
     c_ok: "شكراً لك. هذه نسخة تجريبية ولم تُرسل رسالتك بعد.",
     c_e_msg: "اكتب رسالة أولاً.",
     c_mail: "أو راسلنا على",
@@ -2326,47 +2328,51 @@ async function decideRequest(id, decision) {
   }
 }
 
+async function loadUsers() {
+  try {
+    data.users = await loadData("backend/admin/api.php");
+    data.users.forEach((user) => (user.id = Number(user.id)));
+    showUsers();
+  } catch (error) {
+    console.error(error);
+    showToast(t("oops"), true);
+  }
+}
+
+async function saveUser(fields) {
+  try {
+    await postData("backend/admin/api.php", fields);
+    return true;
+  } catch (error) {
+    let key = "oops";
+    try {
+      key = JSON.parse(error.message).message;
+    } catch (ignored) {}
+    showToast(t(["main_only", "self", "e_used"].includes(key) ? key : "oops"), true);
+    return false;
+  }
+}
+
 function setupUsers() {
-  $("userForm").onsubmit = (event) => {
+  if (!hasRole("admin")) return;
+  $("userForm").onsubmit = async (event) => {
     event.preventDefault();
     if (!checkForm(event.target)) return;
-    const email = $("userEmail").value.trim().toLowerCase();
-    if (data.users.some((user) => user.email === email)) {
-      showFieldError($("userEmail"), t("e_used"), "e_used");
-      return;
-    }
-    if ($("userRole").value === "admin" && currentEmail() !== MAIN_ADMIN) {
-      showToast(t("main_only"), true);
-      return;
-    }
-    if ($("userPassword").value.length < 8) {
-      showFieldError($("userPassword"), t("e_pw"), "e_pw");
-      return;
-    }
-    const others = savedAccounts().filter((item) => item.email !== email);
-    localStorage.setItem(
-      "ballin_accounts",
-      JSON.stringify(
-        others.concat({
-          email,
-          password: $("userPassword").value,
-          role: $("userRole").value,
-        }),
-      ),
-    );
-    if ($("userRole").value === "worker")
-      store.members[email] = createEmptyWorker();
-    data.users.push({
-      id: Date.now(),
+    if ($("userPassword").value.length < 8)
+      return showFieldError($("userPassword"), t("e_pw"), "e_pw");
+    const saved = await saveUser({
+      action: "add",
       name: $("userName").value.trim(),
-      email,
+      email: $("userEmail").value.trim(),
+      password: $("userPassword").value,
       role: $("userRole").value,
     });
-    saveData();
+    if (!saved) return;
     $("userForm").reset();
-    showUsers();
     showToast(t("user_ok"));
+    await loadUsers();
   };
+  loadUsers();
 }
 
 function showUsers() {
@@ -2396,48 +2402,16 @@ function adminLocked(user) {
   return user.role === "admin" && currentEmail() !== MAIN_ADMIN;
 }
 
-function changeRole(id, role) {
-  const user = data.users.find((item) => item.id === id);
-  if (user.email === currentEmail()) {
-    showToast(t("self_role"), true);
-    showUsers();
-    return;
-  }
-  if (adminLocked(user)) {
-    showToast(t("main_only"), true);
-    showUsers();
-    return;
-  }
-  if (role === "admin" && currentEmail() !== MAIN_ADMIN) {
-    showToast(t("main_only"), true);
-    showUsers();
-    return;
-  }
-  user.role = role;
-  saveData();
+async function changeRole(id, role) {
+  await saveUser({ action: "role", id, role });
+  await loadUsers();
 }
 
 function deleteUser(id) {
-  if (adminLocked(data.users.find((user) => user.id === id))) {
-    showToast(t("main_only"), true);
-    return;
-  }
-  if (data.users.find((user) => user.id === id).email === currentEmail()) {
-    showToast(t("self"), true);
-    return;
-  }
-  popup(t("sure"), t("del"), t("out_no"), (box) => {
+  popup(t("sure"), t("del"), t("out_no"), async (box) => {
     box.close();
-    const gone = data.users.find((user) => user.id === id).email;
-    delete store.members[gone];
-    data.requests = data.requests.filter((request) => request.email !== gone);
-    localStorage.setItem(
-      "ballin_accounts",
-      JSON.stringify(savedAccounts().filter((item) => item.email !== gone)),
-    );
-    data.users = data.users.filter((user) => user.id !== id);
-    saveData();
-    showUsers();
+    await saveUser({ action: "delete", id });
+    await loadUsers();
   });
 }
 
@@ -2558,31 +2532,39 @@ function setupProfile() {
     $("userJob").hidden = true;
     document.querySelector('label[for="userJob"]').hidden = true;
   }
-  $("userName").value = user.name;
-  $("userJob").value = user.job || "";
-  $("profileForm").onsubmit = (event) => {
+  const load = async () => {
+    try {
+      Object.assign(user, await loadData("backend/auth/profile.php"));
+      $("userName").value = user.name;
+      $("userJob").value = user.job;
+      showCard();
+    } catch (error) {
+      console.error(error);
+      showToast(t("oops"), true);
+    }
+  };
+  load();
+  $("profileForm").onsubmit = async (event) => {
     event.preventDefault();
     clearFieldErrors(event.target);
     if (!checkForm(event.target)) return;
     const next = $("newPassword").value;
-    const account = allAccounts().find((item) => item.email === email);
-    if (next) {
-      if (next.length < 8)
-        return showFieldError($("newPassword"), t("e_pw"), "e_pw");
-      if (!account || account.password !== $("oldPassword").value)
+    if (next && next.length < 8)
+      return showFieldError($("newPassword"), t("e_pw"), "e_pw");
+    try {
+      await postData("backend/auth/profile.php", {
+        name: $("userName").value.trim(),
+        job: $("userJob").value.trim(),
+        oldPassword: $("oldPassword").value,
+        newPassword: next,
+      });
+    } catch (error) {
+      if (error.message.includes("pw_bad"))
         return showFieldError($("oldPassword"), t("pw_bad"), "pw_bad");
-      const others = savedAccounts().filter((item) => item.email !== email);
-      localStorage.setItem(
-        "ballin_accounts",
-        JSON.stringify(others.concat({ ...account, password: next })),
-      );
+      return showToast(t("oops"), true);
     }
-    user.name = $("userName").value.trim() || user.name;
-    user.job = $("userJob").value.trim();
-    writeStore();
     $("oldPassword").value = $("newPassword").value = "";
-    showCard();
-    render();
+    await load();
     showToast(t("p_ok"));
   };
 }
@@ -2661,13 +2643,16 @@ function setupPasswordToggle() {
 function setupLogin() {
   setupPasswordToggle();
 
-  const loginForm = $("#loginForm");
+  const loginForm = $("loginForm");
 
   if (!loginForm) return;
 
+  if (new URLSearchParams(location.search).has("error"))
+    setError("Form", "e_login");
+
   loginForm.onsubmit = (event) => {
-    const email = $("#email").value.trim().toLowerCase();
-    const password = $("#password").value;
+    const email = $("email").value.trim().toLowerCase();
+    const password = $("password").value;
 
     setError("Email", isEmail(email) ? "" : "e_email");
     setError("Password", password.length >= 8 ? "" : "e_pw");
