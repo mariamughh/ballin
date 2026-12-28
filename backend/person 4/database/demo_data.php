@@ -95,6 +95,9 @@ function add_demo_week($worker_id, $weeks_ago, $amount, $note)
     )->execute(["$sunday 20:00:00", $worker_id, $worker_id, $monday]);
 }
 
+// A database made before the job column was in schema.sql gets it here.
+$pdo->exec("ALTER TABLE users ADD COLUMN IF NOT EXISTS job VARCHAR(100) NOT NULL DEFAULT ''");
+
 // 1. Delete the old demo accounts. The database deletes their other rows with them.
 $stmt = $pdo->prepare("DELETE FROM users WHERE email = ?");
 foreach (array_keys(DEMO_USERS) as $email) {

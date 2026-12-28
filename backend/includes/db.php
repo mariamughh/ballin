@@ -1,5 +1,8 @@
-
 <?php
+
+// One time zone for PHP and MySQL, so both agree on what "today" is.
+// app.js uses the same one.
+date_default_timezone_set('Africa/Cairo');
 
 $host = "localhost";
 $dbname = "irregular_income";
@@ -24,10 +27,11 @@ try {
         PDO::FETCH_ASSOC
     );
 
+    // MySQL gets the offset, such as +02:00, because XAMPP does not install zone names.
+    $pdo->exec("SET time_zone = '" . date('P') . "'");
+
 } catch (PDOException $e) {
 
     die("Database connection failed.");
 
 }
-
-?>

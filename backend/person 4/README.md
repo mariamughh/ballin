@@ -22,7 +22,7 @@ These folders go in `backend/person 4/` in the team repo, where the team already
 
 1. Import `backend/database/schema.sql` into a database named `irregular_income`.
 2. Open `backend/person 4/database/demo_data.php` in the browser. It prints the logins. Run it again any time to reset the demo.
-3. To run the tests: `php test_stability_score.php` and `php test_person4.php`, inside `tests/`.
+3. To run the tests: `php test_stability_score.php` and `php test_person4.php`, inside `tests/`. They only run from the terminal, not in the browser.
 
 ## Earnings saved before these files were added
 
@@ -39,7 +39,7 @@ WHERE t.box_name = 'insurance' AND t.source_type = 'earning' AND p.id IS NULL;
 
 ## Choices to confirm with the team
 
-- The demo script creates one admin (`admin@ballin.app`), as in the plan. The repo README also lists yara, esraa and razan as admins, and those logins are not created.
+- The demo script creates one admin (`admin@ballin.app`), as in the plan. That admin can add others on the Users page.
 - An approved **loan** also adds money to the spending box, the same as an advance. The plan and the site do this. The report mentions advances only.
 - The site's extra lending rules (request limits, lender balance, repayment from earnings) are **not** in the PHP. The plan has no repayment, the report puts repayment schedules out of scope, and `schema.sql` has no columns for them.
 - The stability score uses the last 8 **finished** weeks. The current week is left out, so an earning added during the demo does not change the score.

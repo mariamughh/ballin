@@ -135,6 +135,7 @@ CREATE TABLE `requests` (
 CREATE TABLE `users` (
   `id` int(11) NOT NULL,
   `name` varchar(100) NOT NULL,
+  `job` varchar(100) NOT NULL DEFAULT '',
   `email` varchar(150) NOT NULL,
   `password_hash` varchar(255) NOT NULL,
   `role` enum('worker','lender','admin') NOT NULL DEFAULT 'worker',

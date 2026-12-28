@@ -2,6 +2,11 @@
 // Tests the score formula with fixed numbers. Run: php test_stability_score.php
 // It only reads fixed numbers, but the files it loads connect to the database.
 
+if (PHP_SAPI !== 'cli') {
+    http_response_code(403);
+    exit("Run this test from the terminal.");
+}
+
 require __DIR__ . '/../lender/stability_score.php';
 
 $failed = 0;

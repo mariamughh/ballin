@@ -295,7 +295,7 @@ const texts = {
     c_msg: "Message",
     c_send: "Send message",
     e_login: "Incorrect email or password.",
-    c_ok: "Thank you. This is a prototype, so your message is not sent yet.",
+    c_ok: "Your message was not sent. This form does not work in the prototype yet.",
     c_e_msg: "Write a message first.",
     c_mail: "Or write to us at",
     privacy_h: "Privacy",
@@ -303,7 +303,7 @@ const texts = {
       "What we keep about you, who can see it, and how it is protected.",
     pv1_h: "What we keep",
     pv1_p:
-      "Your name, email, earnings, bills, helper payments and requests. In this prototype everything, including passwords, is saved unencrypted in this browser.",
+      "Your name, email, job, earnings, bills, helper payments and requests. They are saved in the site's database. Your password is saved only as a hash, so nobody can read it.",
     pv2_h: "Who can see it",
     pv2_p:
       "You see all of your own data. A lender can see a worker's earnings history and stability score, so they can review a request.",
@@ -316,7 +316,7 @@ const texts = {
     forgot_p:
       "Password reset is not active in this prototype, so no email will be sent.",
     forgot_btn: "Send reset link",
-    forgot_ok: "This is a prototype, so no reset email is sent yet.",
+    forgot_ok: "No email was sent. Password reset does not work in the prototype yet.",
     back_login: "Back to log in",
 
     egp: "EGP",
@@ -627,14 +627,14 @@ const texts = {
     c_msg: "الرسالة",
     c_send: "أرسل الرسالة",
     e_login: "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
-    c_ok: "شكراً لك. هذه نسخة تجريبية ولم تُرسل رسالتك بعد.",
+    c_ok: "لم تُرسل رسالتك. هذا النموذج لا يعمل في النسخة التجريبية بعد.",
     c_e_msg: "اكتب رسالة أولاً.",
     c_mail: "أو راسلنا على",
     privacy_h: "الخصوصية",
     privacy_lead: "ما نحتفظ به عنك، ومن يستطيع رؤيته، وكيف نحميه.",
     pv1_h: "ما نحتفظ به",
     pv1_p:
-      "اسمك وبريدك ودخلك وفواتيرك ومدفوعات مساعديك وطلباتك. في هذه النسخة يُحفظ كل شيء، ومنه كلمات المرور، دون تشفير في هذا المتصفح.",
+      "اسمك وبريدك ومهنتك ودخلك وفواتيرك ومدفوعات مساعديك وطلباتك. تُحفظ في قاعدة بيانات الموقع. وتُحفظ كلمة المرور مشفرة فقط، فلا يستطيع أحد قراءتها.",
     pv2_h: "من يستطيع رؤيته",
     pv2_p:
       "ترى كل بياناتك. ويستطيع المُقرض رؤية سجل دخل العامل ودرجة استقراره ليراجع الطلب.",
@@ -645,7 +645,7 @@ const texts = {
     forgot_h: "إعادة تعيين كلمة المرور",
     forgot_p: "استعادة كلمة المرور غير مفعلة في هذه النسخة، ولن يُرسل أي بريد.",
     forgot_btn: "أرسل رابط الاستعادة",
-    forgot_ok: "هذه نسخة تجريبية ولا يُرسل بريد استعادة بعد.",
+    forgot_ok: "لم يُرسل أي بريد. استعادة كلمة المرور لا تعمل في النسخة التجريبية بعد.",
     back_login: "العودة لتسجيل الدخول",
 
     egp: "جنيه",
@@ -705,12 +705,9 @@ function applyPage() {
     .querySelectorAll(".find")
     .forEach((input) => (input.placeholder = t("search")));
 
-  if (
-    document.querySelector(".pnav") &&
-    roleOf(localStorage.getItem("ballin_user"))
-  ) {
+  if (document.querySelector(".pnav") && sessionUser) {
     const login = document.querySelector(".pnav .btn-l");
-    login.href = homePage[roleOf(localStorage.getItem("ballin_user"))];
+    login.href = homePage[sessionUser.role];
     login.textContent = t("account");
     document
       .querySelectorAll('a[href^="register"]')
@@ -750,22 +747,17 @@ function localDate(date) {
   return `${date.getFullYear()}-${month}-${day}`;
 }
 
-function today(offsetDays = 0) {
-  const date = new Date();
-  date.setDate(date.getDate() + offsetDays);
-  return localDate(date);
+// The date in Egypt, the same time zone that db.php sets for PHP and MySQL.
+function today() {
+  return localDate(
+    new Date(new Date().toLocaleString("en-US", { timeZone: "Africa/Cairo" })),
+  );
 }
 
 function mondayOf(dateText) {
   const date = new Date(dateText + "T12:00:00");
   date.setDate(date.getDate() - ((date.getDay() + 6) % 7));
   return localDate(date);
-}
-
-function weeksAgo(dateText) {
-  const thisMonday = new Date(mondayOf(today()) + "T12:00:00");
-  const thatMonday = new Date(mondayOf(dateText) + "T12:00:00");
-  return Math.round((thisMonday - thatMonday) / (7 * 86400000));
 }
 
 function daysUntil(dateText) {
@@ -775,321 +767,41 @@ function daysUntil(dateText) {
   );
 }
 
-const WORKER_FIELDS = [
-  "percentages",
-  "balances",
-  "salary",
-  "autoSalary",
-  "insurancePaid",
-  "totalIncome",
-  "lastSalaryWeek",
-  "salaryMoved",
-  "debt",
-  "weekStart",
-  "weeklyEarnings",
-  "earnings",
-  "transactions",
-  "bills",
-  "wagePayments",
-];
-
-function createEmptyWorker() {
-  return {
-    percentages: {
-      spending: 40,
-      insurance: 10,
-      bills: 20,
-      savings: 20,
-      wages: 10,
-    },
-    balances: { spending: 0, insurance: 0, bills: 0, savings: 0, wages: 0 },
-    salary: 0,
-    autoSalary: true,
-    insurancePaid: 0,
-    totalIncome: 0,
-    lastSalaryWeek: "",
-    weeklyEarnings: [0, 0, 0, 0, 0, 0, 0, 0],
-    earnings: [],
-    transactions: [],
-    bills: [],
-    wagePayments: [],
-  };
-}
-
-function createAhmedData() {
-  return {
-    percentages: {
-      spending: 40,
-      insurance: 10,
-      bills: 20,
-      savings: 20,
-      wages: 10,
-    },
-    balances: {
-      spending: 640,
-      insurance: 1620,
-      bills: 2480,
-      savings: 3480,
-      wages: 1320,
-    },
-    salary: 820,
-    autoSalary: false,
-    insurancePaid: 1620,
-    totalIncome: 16200,
-    lastSalaryWeek: "",
-    weeklyEarnings: [3000, 1000, 2800, 1200, 3200, 900, 3000, 1100],
-    earnings: [
-      { date: today(), amount: 600, note: "Airport run" },
-      { date: mondayOf(today()), amount: 500, note: "Cairo trip" },
-      { date: today(-9), amount: 1800, note: "Weekend trips" },
-      { date: today(-16), amount: 1000, note: "Evening shifts" },
-      { date: today(-23), amount: 1200, note: "Hotel transfers" },
-      { date: today(-30), amount: 2800, note: "Wedding hire" },
-    ],
-    transactions: [
-      {
-        date: today(-1),
-        box: "spending",
-        amount: 240,
-        direction: "in",
-        source: "earning",
-      },
-      {
-        date: today(-1),
-        box: "insurance",
-        amount: 60,
-        direction: "in",
-        source: "earning",
-      },
-      {
-        date: today(-2),
-        box: "bills",
-        amount: 760,
-        direction: "out",
-        source: "bill",
-      },
-      {
-        date: today(-4),
-        box: "wages",
-        amount: 300,
-        direction: "out",
-        source: "wage",
-      },
-      {
-        date: today(-7),
-        box: "savings",
-        amount: 400,
-        direction: "in",
-        source: "salary",
-      },
-    ],
-    bills: [
-      { id: 1, name: "Car licence", amount: 2600, due: today(-3), paid: false },
-      { id: 2, name: "Garage rent", amount: 900, due: today(2), paid: false },
-      { id: 3, name: "Phone line", amount: 180, due: today(12), paid: false },
-      { id: 4, name: "Electricity", amount: 760, due: today(-6), paid: true },
-    ],
-    wagePayments: [
-      {
-        date: today(-4),
-        helper: "Mostafa",
-        amount: 300,
-        note: "Washing the car",
-      },
-      { date: today(-11), helper: "Karim", amount: 250, note: "Weekend help" },
-    ],
-  };
-}
-
-function createHassanData() {
-  return {
-    percentages: {
-      spending: 40,
-      insurance: 10,
-      bills: 20,
-      savings: 20,
-      wages: 10,
-    },
-    balances: {
-      spending: 900,
-      insurance: 1100,
-      bills: 1500,
-      savings: 2000,
-      wages: 700,
-    },
-    salary: 1000,
-    autoSalary: false,
-    insurancePaid: 1100,
-    totalIncome: 20000,
-    lastSalaryWeek: "",
-    weeklyEarnings: [2000, 4500, 0, 3800, 0, 5200, 1500, 3000],
-    earnings: [
-      { date: mondayOf(today()), amount: 3000, note: "Kitchen cabinets" },
-      { date: today(-9), amount: 1500, note: "Door frames" },
-      { date: today(-16), amount: 5200, note: "Wardrobe order" },
-    ],
-    transactions: [
-      {
-        date: mondayOf(today()),
-        box: "spending",
-        amount: 1200,
-        direction: "in",
-        source: "earning",
-      },
-      {
-        date: mondayOf(today()),
-        box: "insurance",
-        amount: 300,
-        direction: "in",
-        source: "earning",
-      },
-    ],
-    bills: [
-      {
-        id: 1,
-        name: "Workshop rent",
-        amount: 1200,
-        due: today(5),
-        paid: false,
-      },
-    ],
-    wagePayments: [],
-  };
-}
-
-function createStore() {
-  return {
-    members: {
-      "ahmed@ballin.app": createAhmedData(),
-      "hassan@ballin.app": createHassanData(),
-    },
-    requests: [
-      {
-        id: 1,
-        worker: "Ahmed",
-        email: "ahmed@ballin.app",
-        type: "advance",
-        amount: 1500,
-        status: "pending",
-        date: today(-2),
-      },
-    ],
-    users: [
-      { id: 1, name: "Mariam", email: "admin@ballin.app", role: "admin" },
-      { id: 2, name: "Ahmed", email: "ahmed@ballin.app", role: "worker" },
-      { id: 3, name: "Hassan", email: "hassan@ballin.app", role: "worker" },
-      { id: 4, name: "Layla", email: "layla@ballin.app", role: "lender" },
-    ],
-  };
-}
-
-function loadStore() {
-  try {
-    const saved = JSON.parse(localStorage.getItem("ballin_store"));
-    if (saved && saved.members) return saved;
-  } catch (error) {}
-  return createStore();
-}
-
-function writeStore() {
-  try {
-    localStorage.setItem("ballin_store", JSON.stringify(store));
-  } catch (error) {}
-}
-
+// The logged-in user, sent by session-bridge.php from the database.
 let sessionUser = null;
 let csrfToken = "";
-function currentEmail() {
-  return (
-    sessionUser?.email ||
-    localStorage.getItem("ballin_user") ||
-    "ahmed@ballin.app"
-  );
-}
 
 function currentName() {
-  const user = store.users.find((item) => item.email === currentEmail());
-  return user ? user.name : currentEmail();
+  return sessionUser ? sessionUser.name : "";
 }
 
-function rollWeeks(member) {
-  const monday = mondayOf(today());
-  const passed = member.weekStart
-    ? Math.min(8, Math.max(0, weeksAgo(member.weekStart)))
-    : 0;
-  for (let i = 0; i < passed; i++) {
-    member.weeklyEarnings.shift();
-    member.weeklyEarnings.push(0);
-  }
-  member.weekStart = monday;
-}
-
-let store = loadStore();
-Object.values(store.members).forEach(rollWeeks);
-if (!store.adminsAdded) {
-  store.users.forEach((user) => {
-    if (user.name === "Sara (you)") user.name = "Mariam";
-  });
-  ["Yara", "Esraa", "Razan"].forEach((name, index) => {
-    const email = name.toLowerCase() + "@ballin.app";
-    if (!store.users.some((user) => user.email === email))
-      store.users.push({ id: 5 + index, name, email, role: "admin" });
-  });
-  store.adminsAdded = true;
-}
-Object.values(store.members).forEach((member) => {
-  const weeks = fullWeeks(member.weeklyEarnings);
-  const average =
-    weeks.reduce((sum, value) => sum + value, 0) / (weeks.length || 1);
-  member.autoSalary = true;
-  member.salary = Math.round((average * member.percentages.spending) / 100);
-});
-if (!store.historyFixed) {
-  ["ahmed@ballin.app", "hassan@ballin.app"].forEach((email) => {
-    const member = store.members[email];
-    if (!member) return;
-    BOXES.forEach((box) => {
-      const net = member.transactions
-        .filter((move) => move.box === box)
-        .reduce(
-          (sum, move) =>
-            sum + (move.direction === "in" ? move.amount : -move.amount),
-          0,
-        );
-      const gap = Math.round((member.balances[box] - net) * 100) / 100;
-      if (gap)
-        member.transactions.push({
-          date: today(-31),
-          box,
-          amount: Math.abs(gap),
-          direction: gap > 0 ? "in" : "out",
-          source: "open",
-        });
-    });
-  });
-  store.historyFixed = true;
-}
-writeStore();
-
-let data = Object.assign(
-  {},
-  store.members[currentEmail()] || createEmptyWorker(),
-  {
-    requests: store.requests,
-    users: store.users,
-  },
+// Older versions kept sample data and accounts in the browser.
+["ballin_store", "ballin_user", "ballin_accounts"].forEach((key) =>
+  localStorage.removeItem(key),
 );
 
-function saveData() {
-  if (document.body.dataset.role === "worker") {
-    const mine = {};
-    WORKER_FIELDS.forEach((field) => (mine[field] = data[field]));
-    store.members[currentEmail()] = mine;
-  }
-  store.requests = data.requests;
-  store.users = data.users;
-  writeStore();
-}
+// The pages stay empty until the database answers and sets this to true.
+let pageLoaded = false;
+
+let data = {
+  percentages: {
+    spending: 40,
+    insurance: 10,
+    bills: 20,
+    savings: 20,
+    wages: 10,
+  },
+  balances: { spending: 0, insurance: 0, bills: 0, savings: 0, wages: 0 },
+  salary: 0,
+  insurancePaid: 0,
+  totalIncome: 0,
+  weeklyEarnings: [0, 0, 0, 0, 0, 0, 0, 0],
+  earnings: [],
+  transactions: [],
+  bills: [],
+  wagePayments: [],
+  users: [],
+};
 
 function splitEarning(amount) {
   const parts = {};
@@ -1100,23 +812,6 @@ function splitEarning(amount) {
   });
   parts.spending = Math.round((amount - others) * 100) / 100;
   return parts;
-}
-
-function fullWeeks(totals) {
-  const first = totals.findIndex((value) => value > 0);
-  if (first === -1) return [];
-  return first === 7 ? totals.slice(7) : totals.slice(first, 7);
-}
-
-function updateAutoSalary() {
-  if (!data.autoSalary) return;
-  const active = fullWeeks(data.weeklyEarnings);
-  if (active.length === 0) {
-    data.salary = 0;
-    return;
-  }
-  const average = active.reduce((sum, value) => sum + value, 0) / active.length;
-  data.salary = Math.round((average * data.percentages.spending) / 100);
 }
 
 function stabilityScore(weeklyTotals) {
@@ -1370,7 +1065,7 @@ function splitPreviewHtml(amount) {
 }
 
 function showHome() {
-  const score = stabilityScore(fullWeeks(createAhmedData().weeklyEarnings));
+  const score = stabilityScore([3000, 1000, 2800, 1200, 3200, 900, 3000]);
   const ring = document.querySelector(".ring");
   if (!ring) return;
   ring.querySelector("b").textContent = score;
@@ -1421,21 +1116,9 @@ function setupDashboard() {
 
 async function loadDashboardData() {
   try {
-    const response = await fetch("backend/worker/dashboard_data.php", {
-      credentials: "same-origin",
-    });
-
-    const result = await response.json();
-
-    if (!result.success) {
-      throw new Error(result.message || "Failed to load dashboard data.");
-    }
-
-    const backend = result.data;
+    const backend = await loadData("backend/worker/dashboard_data.php");
 
     data.totalIncome = Number(backend.total_income);
-    console.log("Backend total:", backend.total_income);
-    console.log("Dashboard total:", data.totalIncome);
     data.weeklyEarnings = backend.weekly_earnings.map((week) =>
       Number(week.total),
     );
@@ -1467,13 +1150,15 @@ data.transactions = backend.box_history.map((move) => ({
       paid: bill.status === "paid",
     }));
 
+    pageLoaded = true;
     showDashboard();
   } catch (error) {
-    console.error("Dashboard loading error:", error);
+    loadFailed(error);
   }
 }
 
 function showDashboard() {
+  if (!pageLoaded) return;
   const hour = new Date().getHours();
   const key = hour < 12 ? "hi_m" : hour < 18 ? "hi_a" : "hi_e";
   document.querySelector("h1").textContent = t(key, { n: tr(currentName()) });
@@ -1592,6 +1277,11 @@ function drawDashboardCharts() {
 }
 
 async function runWeeklySalary() {
+  if (!pageLoaded) {
+    showToast(t("oops"), true);
+    return;
+  }
+
   // Without any earnings, PHP would save a salary of 0 for this week.
   if (data.totalIncome === 0) {
     showToast(t("no_salary"), true);
@@ -1633,6 +1323,7 @@ async function loadEarnings() {
     note: earning.note,
   }));
   data.percentages = backend.box_percentages;
+  pageLoaded = true;
   showEarnings();
 }
 
@@ -1722,6 +1413,7 @@ function setupEarnings() {
 
 
 function showEarnings() {
+  if (!pageLoaded) return;
   if (data.earnings.length === 0) {
     fill(
       "earningRows",
@@ -1802,8 +1494,6 @@ function setupBoxes() {
         data.percentages[box] = Number($("pct-" + box).value);
       });
 
-      updateAutoSalary();
-      saveData();
       showBoxes();
       showToast(t("set_ok"));
 
@@ -1812,17 +1502,8 @@ function setupBoxes() {
       showToast(error.message || t("oops"), true);
     }
   };
-    fetch("backend/worker/dashboard_data.php", {
-    credentials: "same-origin"
-  })
-    .then(response => response.json())
-    .then(result => {
-      if (!result.success) {
-        throw new Error(result.message || "Could not load box data.");
-      }
-
-      const backend = result.data;
-
+  loadData("backend/worker/dashboard_data.php")
+    .then((backend) => {
       data.balances = backend.box_balances;
       data.percentages = backend.box_percentages;
 
@@ -1834,11 +1515,10 @@ function setupBoxes() {
         source: move.source_type
       }));
 
+      pageLoaded = true;
       showBoxes();
     })
-    .catch(error => {
-      console.error("Box data loading error:", error);
-    });
+    .catch(loadFailed);
 }
 
 
@@ -1853,6 +1533,7 @@ function updatePercentTotal() {
 }
 
 function showBoxes() {
+  if (!pageLoaded) return;
   fill("boxTiles", boxTilesHtml());
   BOXES.forEach((box) => ($("pct-" + box).value = data.percentages[box]));
   updatePercentTotal();
@@ -1881,9 +1562,6 @@ function showBoxes() {
   );
 }
 
-// The page stays empty until the database answers, so no sample data shows.
-let boxPageLoaded = false;
-
 async function loadBalances() {
   const backend = await loadData("backend/worker/dashboard_data.php");
   data.balances = backend.box_balances;
@@ -1901,7 +1579,7 @@ async function loadBills() {
     due: bill.due_date,
     paid: bill.status === "paid",
   }));
-  boxPageLoaded = true;
+  pageLoaded = true;
   showBills();
 }
 
@@ -1938,7 +1616,7 @@ function setupBills() {
 }
 
 function showBills() {
-  if (!boxPageLoaded) return;
+  if (!pageLoaded) return;
   fill("billBanner", billBannerHtml());
   $("billsBalance").textContent = money(data.balances.bills);
 
@@ -2005,7 +1683,7 @@ async function loadHelpers() {
     amount: Number(payment.amount),
     note: payment.note,
   }));
-  boxPageLoaded = true;
+  pageLoaded = true;
   showHelpers();
 }
 
@@ -2047,7 +1725,7 @@ function setupHelpers() {
 }
 
 function showHelpers() {
-  if (!boxPageLoaded) return;
+  if (!pageLoaded) return;
   $("wagesBalance").textContent = money(data.balances.wages);
 
   if (data.wagePayments.length === 0) {
@@ -2079,15 +1757,21 @@ let lenderWorkers = null;
 let lenderWorker = null;
 
 function hasRole(role) {
-  if (sessionUser?.role === role) return true;
+  if (sessionUser && (role === "any" || sessionUser.role === role)) return true;
   location.replace("login.php");
   return false;
 }
 
+// PHP redirects to the login page when the login has ended or the account was
+// deleted, and answers 403 when the account now has another role.
 async function loadData(path) {
   const response = await fetch(path, {
     credentials: "same-origin",
   });
+  if (response.redirected || response.status === 403) {
+    location.replace("login.php");
+    throw new Error("Not logged in.");
+  }
   const result = await response.json();
   if (!result.success) {
     throw new Error(result.message || "Could not load the data.");
@@ -2101,8 +1785,8 @@ async function postData(path, fields) {
     credentials: "same-origin",
     body: new URLSearchParams({ ...fields, csrf_token: csrfToken }),
   });
-  // An expired login is redirected to the login page, which also answers "ok".
   const text = await response.text();
+  if (response.redirected) location.replace("login.php");
   if (!response.ok || response.redirected) {
     const error = new Error(text);
     error.status = response.status;
@@ -2396,12 +2080,6 @@ function showUsers() {
   );
 }
 
-const MAIN_ADMIN = "admin@ballin.app";
-
-function adminLocked(user) {
-  return user.role === "admin" && currentEmail() !== MAIN_ADMIN;
-}
-
 async function changeRole(id, role) {
   await saveUser({ action: "role", id, role });
   await loadUsers();
@@ -2415,52 +2093,11 @@ function deleteUser(id) {
   });
 }
 
-const demoAccounts = [
-  { email: "ahmed@ballin.app", role: "worker", password: "demo1234" },
-  { email: "hassan@ballin.app", role: "worker", password: "demo1234" },
-  { email: "layla@ballin.app", role: "lender", password: "demo1234" },
-  { email: "admin@ballin.app", role: "admin", password: "demo1234" },
-  { email: "yara@ballin.app", role: "admin", password: "demo1234" },
-  { email: "esraa@ballin.app", role: "admin", password: "demo1234" },
-  { email: "razan@ballin.app", role: "admin", password: "demo1234" },
-];
 const homePage = {
   worker: "worker-dashboard.html",
   lender: "lender-workers.html",
   admin: "admin-users.html",
 };
-
-function savedAccounts() {
-  try {
-    return JSON.parse(localStorage.getItem("ballin_accounts")) || [];
-  } catch (error) {
-    return [];
-  }
-}
-
-function allAccounts() {
-  const saved = savedAccounts();
-  return demoAccounts
-    .filter((demo) => !saved.some((item) => item.email === demo.email))
-    .concat(saved);
-}
-
-function roleOf(email) {
-  const user = store.users.find((item) => item.email === email);
-  return user ? user.role : null;
-}
-
-function checkAccess() {
-  const role = document.body.dataset.role;
-  if (
-    role &&
-    (role === "any"
-      ? !roleOf(localStorage.getItem("ballin_user"))
-      : roleOf(localStorage.getItem("ballin_user")) !== role)
-  ) {
-    location.replace("login.php");
-  }
-}
 
 function popup(question, yes, no, onYes) {
   const box = document.createElement("dialog");
@@ -2500,7 +2137,6 @@ function askLogout(event) {
     box.innerHTML = `<h2>${t("out_wait")}</h2>`;
     try {
       await endSession();
-      localStorage.removeItem("ballin_user");
       location.replace("index.html");
     } catch (error) {
       console.error("Logout error:", error);
@@ -2511,9 +2147,8 @@ function askLogout(event) {
 }
 
 function setupProfile() {
-  const email = currentEmail();
-  const user = store.users.find((item) => item.email === email);
-  if (!user) return;
+  if (!hasRole("any")) return;
+  const user = sessionUser;
   $("roleName").dataset.i = user.role;
   $("homeLink").href = homePage[user.role];
   $("homeLink").querySelector("span").dataset.i = {
@@ -2522,7 +2157,7 @@ function setupProfile() {
     admin: "users",
   }[user.role];
   $("pRole").dataset.i = user.role;
-  $("pEmail").textContent = email;
+  $("pEmail").textContent = user.email;
   const showCard = () => {
     $("pName").textContent = user.name;
     $("pInitials").textContent = initials(user.name);
@@ -2538,6 +2173,7 @@ function setupProfile() {
       $("userName").value = user.name;
       $("userJob").value = user.job;
       showCard();
+      render();
     } catch (error) {
       console.error(error);
       showToast(t("oops"), true);
@@ -2712,8 +2348,7 @@ function setupContact() {
     setError("Message", message ? "" : "c_e_msg");
     if (!name || !isEmail(email) || !message) return;
 
-    $("contactForm").reset();
-    showToast(t("c_ok"));
+    showToast(t("c_ok"), true);
   };
 }
 
@@ -2724,8 +2359,7 @@ function setupForgot() {
     setError("Email", isEmail(email) ? "" : "e_email");
     if (!isEmail(email)) return;
 
-    $("forgotForm").reset();
-    showToast(t("forgot_ok"));
+    showToast(t("forgot_ok"), true);
   };
 }
 
@@ -2758,17 +2392,6 @@ function render() {
   document.title = heading ? "Ballin | " + heading.textContent : "Ballin";
 }
 
-// Accounts made with the register page are only in the database, so the pages
-// need their name and role here, and must not show the sample worker's data.
-function useSessionAccount() {
-  const { name, email, role } = sessionUser;
-  if (!store.users.some((user) => user.email === email)) {
-    store.users.push({ id: Number(sessionUser.id), name, email, role });
-    writeStore();
-  }
-  Object.assign(data, store.members[email] || createEmptyWorker());
-}
-
 async function initApp() {
   try {
     const response = await fetch("backend/auth/session-bridge.php", {
@@ -2780,7 +2403,6 @@ async function initApp() {
     csrfToken = data.csrf_token || "";
     if (data.success && data.user) {
       sessionUser = data.user;
-      useSessionAccount();
     }
   } catch (error) {
     console.error("Session loading failed:", error);

@@ -23,6 +23,11 @@ try {
     $worker_id = current_user_id();
     $week_start = $_POST['week_start'] ?? '';
 
+    // Only the current week: a run for a later week would save 0 and block it.
+    if ($week_start !== date('Y-m-d', strtotime('monday this week'))) {
+        throw new Exception("The salary can only be run for the current week.");
+    }
+
     $result = calculate_weekly_salary($worker_id, $week_start);
 
     if (!$result['ok']) {

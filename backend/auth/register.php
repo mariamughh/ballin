@@ -18,7 +18,7 @@ $password = $_POST['password'] ?? '';
 $role = $_POST['role'] ?? '';
 
 // Validate inputs
-if ($name === '' || strlen($name) > 100) {
+if ($name === '' || mb_strlen($name) > 100) {
     http_response_code(400);
     exit("Invalid name.");
 }

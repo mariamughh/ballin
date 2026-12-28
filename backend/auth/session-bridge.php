@@ -1,10 +1,10 @@
 <?php
 
-require_once __DIR__ . '/../includes/security.php';
+require_once __DIR__ . '/../includes/auth_check.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
-if (empty($_SESSION['user_id'])) {
+if (!refresh_session_user()) {
     http_response_code(401);
 
     echo json_encode([

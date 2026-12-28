@@ -1,22 +1,41 @@
-# Ballin front end
+# Ballin
 
-One folder, no sub-folders. Open `index.html` in a browser (internet needed for Bootstrap, Chart.js and the Cairo font).
+A website that helps workers with an irregular income: every earning is split into five boxes, and the worker takes a steady weekly salary. The pages are HTML, Bootstrap and JavaScript. The data is saved in MySQL through the PHP files in `backend/`.
 
-Test logins (password `demo1234`, type them in on the login page): ahmed@ballin.app and hassan@ballin.app (workers), layla@ballin.app (lender), admin@ballin.app (Mariam, main admin), yara@ballin.app, esraa@ballin.app and razan@ballin.app (admins). You can also register a new account: it starts empty, with "add your first earning" screens. Each worker sees only their own data.
+## Run it
+
+1. Copy this folder into `C:\xampp\htdocs\ballin` and start Apache and MySQL in XAMPP.
+2. In phpMyAdmin, create a database named `irregular_income` and import `backend/database/schema.sql`.
+3. Open http://localhost/ballin/backend/person%204/database/demo_data.php on the same computer. It creates the demo accounts. Open it again any time to reset them (everyone who is logged in to one must log in again).
+4. Open http://localhost/ballin/ (internet is needed for Bootstrap, Chart.js and the Cairo font).
+
+**Your database is older than 28 December 2026?** The `job` column is now in `schema.sql`, and the profile page needs it. Opening `demo_data.php` once adds it. To add it without resetting the demo accounts, run this in phpMyAdmin instead:
+
+```sql
+ALTER TABLE users ADD COLUMN IF NOT EXISTS job VARCHAR(100) NOT NULL DEFAULT '';
+```
+
+## Demo logins
+
+The password for every account is `demo1234`.
+
+| Email | Role |
+|---|---|
+| ahmed@ballin.app | worker |
+| hassan@ballin.app | worker |
+| layla@ballin.app | lender |
+| admin@ballin.app | main admin (Mariam) |
+
+Only the main admin can add other admins, on the Users page. You can also register a new worker or lender: the account starts empty.
 
 ## Files
-- `index.html`, `login.html`, `register.html`: public pages
-- `worker-*.html`, `lender-*.html`, `admin-users.html`: the app pages (one file per page)
+
+- `index.html`, `about.html`, `contact.html`, `privacy.html`, `login.php`, `register.html`, `forgot.html`: public pages. The contact and forgot-password forms do not send anything yet, and they say so.
+- `worker-*.html`, `lender-*.html`, `admin-users.html`, `profile.html`: the app pages, which need a login
 - `style.css`: all styles
-- `app.js`: all JavaScript in one file: the English and Arabic text (data-i="key" in HTML) at the top, then all behaviour, with one section per page
-- `avatar.webp`: the purple avatar used everywhere
+- `app.js`: all JavaScript: the English and Arabic text (data-i="key" in HTML) at the top, then one section per page
+- `backend/`: the PHP and `database/schema.sql`. `backend/person 4/` holds insurance, requests, the lender functions, the demo data and the tests.
 
-## Moving to PHP
-Each app page already has a sidebar block and a top-bar block: these become `header.php` / `footer.php`.
-The pages only show data and send forms. In `app.js`, section 2 (data and money functions) is what the PHP back end replaces.
+The browser saves only the language and the light or dark theme.
 
-## Folder layout and PHP
-Everything is in one flat folder for now. When the pages move into `pages/` and the styles and scripts into `assets/`, the links in the HTML (`style.css`, `app.js`, `avatar.webp`, the page links) and the PHP include paths must be changed to match.
-The dashboard shows 5 unpaid bills and 10 latest earnings, the same as `get_dashboard_data()` in the plan.
-
-To start again with fresh data while building, clear this site's data in the browser (the saved data lives in localStorage under `ballin_store`).
+The time zone is Africa/Cairo. It is set in `backend/includes/db.php` for PHP and MySQL, and in `today()` in `app.js` for the browser.

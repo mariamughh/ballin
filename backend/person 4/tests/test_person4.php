@@ -3,6 +3,11 @@
 // Run: php test_person4.php
 // It creates its own test accounts and deletes them at the end.
 
+if (PHP_SAPI !== 'cli') {
+    http_response_code(403);
+    exit("Run this test from the terminal.");
+}
+
 require_once __DIR__ . '/../lender/functions.php';
 require_once __DIR__ . '/../requests/functions.php';
 
