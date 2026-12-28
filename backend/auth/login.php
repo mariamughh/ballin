@@ -37,7 +37,8 @@ try {
 
     // Verify password
     if (!$user || !password_verify($password, $user['password_hash'])) {
-        exit("Incorrect email or password.");
+        header("Location: ../../login.php?error=1");
+        exit;
     }
 
     // Regenerate session ID for security
@@ -61,7 +62,7 @@ try {
             break;
 
         case 'admin':
-            header("Location: ../admin/users.php");
+            header("Location: ../../admin-users.html");
             break;
 
         default:

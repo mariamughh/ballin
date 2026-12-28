@@ -6,7 +6,8 @@ require_once __DIR__ . '/security.php';
 function require_login() {
 
     if (empty($_SESSION['user_id'])) {
-        header("Location: /ballin/login.php");
+        $base = preg_replace('#/(backend/.*|[^/]*)$#', '', $_SERVER['SCRIPT_NAME']);
+        header("Location: $base/login.php");
         exit;
     }
 
